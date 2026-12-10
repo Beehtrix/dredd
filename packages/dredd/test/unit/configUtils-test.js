@@ -209,6 +209,48 @@ endpoint: endpoint\
       const output = configUtils.load();
       assert.isObject(output);
     });
+
+    describe('when only path is given', () => {
+      beforeEach(() =>
+        fsStub.readFileSync.callsFake(
+          () => 'path: ["api.yaml", "other.yaml"]\nendpoint: endpoint\n',
+        ),
+      );
+
+      it('should take the first path as the API description', () => {
+        const output = configUtils.load();
+        assert.deepEqual(output._, ['api.yaml', 'endpoint']);
+        assert.deepEqual(output.path, ['api.yaml', 'other.yaml']);
+      });
+    });
+
+    describe('when path is a string', () => {
+      beforeEach(() =>
+        fsStub.readFileSync.callsFake(
+          () => 'path: api.yaml\nendpoint: endpoint\n',
+        ),
+      );
+
+      it('should turn it into an array', () => {
+        const output = configUtils.load();
+        assert.deepEqual(output._, ['api.yaml', 'endpoint']);
+        assert.deepEqual(output.path, ['api.yaml']);
+      });
+    });
+
+    describe('when only blueprint is given', () => {
+      beforeEach(() =>
+        fsStub.readFileSync.callsFake(
+          () => 'blueprint: api.yaml\nendpoint: endpoint\n',
+        ),
+      );
+
+      it('should default path to an empty array', () => {
+        const output = configUtils.load();
+        assert.deepEqual(output._, ['api.yaml', 'endpoint']);
+        assert.deepEqual(output.path, []);
+      });
+    });
   });
 
   describe('parseCustom(arrayOfCustoms)', () => {

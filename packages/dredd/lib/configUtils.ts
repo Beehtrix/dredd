@@ -32,7 +32,10 @@ export function load(path?: string): Record<string, any> {
   const yamlData = fs.readFileSync(path, 'utf8');
   const data = yaml.load(yamlData) as Record<string, any>;
 
-  data._ = [data.blueprint, data.endpoint];
+  // The documented key is `path`; `blueprint` is what `save()` writes. Accept
+  // either, and keep `path` an array so the CLI never globs `undefined`.
+  data.path = data.path == null ? [] : [].concat(data.path);
+  data._ = [data.blueprint || data.path[0], data.endpoint];
 
   delete data.blueprint;
   delete data.endpoint;

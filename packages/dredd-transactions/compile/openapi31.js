@@ -503,7 +503,7 @@ function compileParameters(document, pathTemplate, parameters, annotations) {
         serializedValue = serializeSimpleParameter(value, explode);
       }
       uri = uri.replace(
-        new RegExp(`{${escapeRegExp(resolvedParameter.name)}}`, 'g'),
+        new RegExp(`\\{${escapeRegExp(resolvedParameter.name)}\\}`, 'g'),
         serializedValue
       );
     } else {
@@ -657,7 +657,12 @@ function getAllContents(content) {
   if (!mediaTypes.length) {
     return [null];
   }
-  return mediaTypes.map((mediaType) => ({ mediaType, mediaTypeObject: content[mediaType] }));
+  // An empty Media Type Object (`application/json:` with no value) is null in
+  // the parsed document; treat it as `{}` so it compiles like `{}`.
+  return mediaTypes.map((mediaType) => ({
+    mediaType,
+    mediaTypeObject: content[mediaType] || {},
+  }));
 }
 
 function compileRequests(document, method, uri, operation, leadingHeaders) {
@@ -703,7 +708,7 @@ function compileHeaders(document, headers) {
 }
 
 function compileResponse(document, status, response, content) {
-  const resolvedResponse = resolveRef(document, response);
+  const resolvedResponse = resolveRef(document, response) || {};
   const compiledResponse = {
     status: status === 'default' ? '200' : String(status),
     headers: compileHeaders(document, resolvedResponse.headers),
@@ -772,7 +777,7 @@ function collectStreamingAnnotations(document, method, pathTemplate, operation) 
   });
 
   Object.keys(operation.responses || {}).forEach((status) => {
-    const content = resolveRef(document, operation.responses[status]).content || {};
+    const content = (resolveRef(document, operation.responses[status]) || {}).content || {};
     Object.keys(content).forEach((mediaType) => {
       if (isStreamingMediaType(mediaType, content[mediaType])) {
         note(mediaType, `${status} response`);
@@ -843,7 +848,7 @@ function compileOperation(document, filename, pathTemplate, pathItem, method, op
   // transaction asks for its response media type with an Accept header.
   const transactions = requests.reduce((collected, request) => {
     statuses.forEach((status) => {
-      const response = resolveRef(document, operation.responses[status]);
+      const response = resolveRef(document, operation.responses[status]) || {};
       getAllContents(response.content).forEach((content) => {
         const compiledResponse = compileResponse(document, status, response, content);
         const origin = compileOrigin(filename, document, pathTemplate, method, compiledResponse);

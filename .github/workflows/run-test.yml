@@ -33,6 +33,9 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
     - run: yarn install --frozen-lockfile
+    # Fails on a high or critical advisory in what users install (not dev tools).
+    - name: Audit runtime dependencies
+      run: yarn audit --groups dependencies --level high
     - run: yarn build
     - run: yarn lint
     - run: yarn prettify:check

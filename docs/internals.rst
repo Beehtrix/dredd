@@ -201,7 +201,7 @@ Change checklist
 
 A 2026 project review (issues `#126 <https://github.com/stacklych/dredd/issues/126>`__ to `#163 <https://github.com/stacklych/dredd/issues/163>`__) found that most defects belong to a few recurring classes. Check the ones your change touches before opening a pull request:
 
-- **Both OpenAPI compile paths.** OpenAPI 3.0 is compiled by ``compile/openapi30Schema.js`` through API Elements; 3.1 and 3.2 by ``compile/openapi31.js``. They are separate implementations. Mirror a behavior change in both, or state the divergence, and test it by compiling the same document as ``openapi: 3.0.3`` and ``openapi: 3.1.0``.
+- **One compiler, three versions.** OpenAPI 3.0, 3.1 and 3.2 share ``compile/openapi31.js``; 3.0 documents are checked against the official 3.0 schema and their schemas rewritten into the 3.1 form first (``parse/validateOpenAPI30.js``, ``compile/openapi30.js``). State any 3.0-only branch (``options.openapi30``) in the pull request, and test behavior by compiling the same document as ``openapi: 3.0.3`` and ``openapi: 3.1.0``. Changes to 3.0 output show up in the golden snapshot test (``test/fixtures/openapi30-golden``).
 - **The specification, not the existing code.** Operation parameters replace path parameters with the same ``name`` and ``in``. ``2XX``-style response keys are ranges. In 3.1/3.2, keywords next to ``$ref`` apply. Response headers are optional unless ``required: true``.
 - **JSON only for JSON media types.** Attach JSON schemas and parse bodies as JSON only for ``application/json`` and ``+json`` media types.
 - **Look things up by path.** Never use a path's ``summary``, a title or a transaction name to find something in the API description.

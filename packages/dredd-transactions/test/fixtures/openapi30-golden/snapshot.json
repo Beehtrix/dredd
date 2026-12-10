@@ -1,0 +1,3002 @@
+{
+  "packages/dredd-transactions/test/fixtures/openapi3/ambiguous-parameters-annotation.yml": {
+    "transactions": [],
+    "annotations": [
+      {
+        "type": "error",
+        "component": "parametersValidation",
+        "message": "Required URI parameter 'id' has no example or default value."
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/dotted-query-parameters.yml": {
+    "transactions": [
+      {
+        "name": "test > /pets > GET > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/pets",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "test",
+          "resourceGroupName": "",
+          "resourceName": "/pets",
+          "actionName": "GET",
+          "exampleName": "200"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/enum-parameter-example.yml": {
+    "transactions": [
+      {
+        "name": "Petstore > /honey > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/honey?beekeeper=Honza",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
+          "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/honey",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/enum-parameter.yml": {
+    "transactions": [
+      {
+        "name": "Petstore > /honey > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/honey?beekeeper=Adam",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
+          "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/honey",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/example-parameters.yml": {
+    "transactions": [
+      {
+        "name": "Petstore > /honey > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/honey?beekeeper=Honza&flavour=spicy",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
+          "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/honey",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/http-headers.yml": {
+    "transactions": [
+      {
+        "name": "Beehive API > /honey > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/honey",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
+          "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Beehive API",
+          "resourceGroupName": "",
+          "resourceName": "/honey",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "'Header Object' must have either 'schema' or 'content'"
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/no-body.yml": {
+    "transactions": [
+      {
+        "name": "Colors API > /resource.json > GET > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.json",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.json",
+          "actionName": "GET",
+          "exampleName": "200"
+        }
+      },
+      {
+        "name": "Colors API > /resource.csv > GET > 200 > text/csv",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.csv",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/csv"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/csv"
+            }
+          ],
+          "body": ""
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.csv",
+          "actionName": "GET",
+          "exampleName": "200 > text/csv"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/no-schema.yml": {
+    "transactions": [
+      {
+        "name": "Colors API > /resource > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Colors API > /resource.json > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.json",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"Honza\",\"color\":\"green\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.json",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Colors API > /resource.csv > GET > 200 > text/csv",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.csv",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/csv"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/csv"
+            }
+          ],
+          "body": "name,color\nHonza,green\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.csv",
+          "actionName": "GET",
+          "exampleName": "200 > text/csv"
+        }
+      },
+      {
+        "name": "Colors API > /resource.yaml > GET > 200 > text/yaml",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.yaml",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/yaml"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/yaml"
+            }
+          ],
+          "body": "name: Honza\ncolor: green\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.yaml",
+          "actionName": "GET",
+          "exampleName": "200 > text/yaml"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/ordinary.yml": {
+    "transactions": [
+      {
+        "name": "Action > /test > Test head > 204",
+        "request": {
+          "method": "HEAD",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test head",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Action > /test > Test options > 204",
+        "request": {
+          "method": "OPTIONS",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test options",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Action > /test > Test get > 204",
+        "request": {
+          "method": "GET",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test get",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Action > /test > Test post > 204",
+        "request": {
+          "method": "POST",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test post",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Action > /test > Test put > 204",
+        "request": {
+          "method": "PUT",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test put",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Action > /test > Test patch > 204",
+        "request": {
+          "method": "PATCH",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test patch",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Action > /test > Test delete > 204",
+        "request": {
+          "method": "DELETE",
+          "uri": "/test",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Action",
+          "resourceGroupName": "",
+          "resourceName": "/test",
+          "actionName": "Test delete",
+          "exampleName": "204"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/parameters-inheritance.yml": {
+    "transactions": [
+      {
+        "name": "Beehive API > /honey{?beekeeper} > GET > 204",
+        "request": {
+          "method": "GET",
+          "uri": "/honey?beekeeper=Honza&amount=42",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Beehive API",
+          "resourceGroupName": "",
+          "resourceName": "/honey{?beekeeper}",
+          "actionName": "GET",
+          "exampleName": "204"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/parser-error.yml": {
+    "transactions": [],
+    "annotations": [
+      {
+        "type": "error",
+        "component": "apiDescriptionParser",
+        "message": "YAML Syntax: Flow map in block collection must be sufficiently indented and end with a }"
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/parser-warning.yml": {
+    "transactions": [
+      {
+        "name": "Title > / > Summary > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Title",
+          "resourceGroupName": "",
+          "resourceName": "/",
+          "actionName": "Summary",
+          "exampleName": "200"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "'Operation Object' contains invalid key 'foo'"
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/proof-of-concept.yml": {
+    "transactions": [
+      {
+        "name": "Swagger Petstore > /pets > List all pets > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/pets",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"id\":0,\"name\":\"\",\"tag\":\"\"}]",
+          "schema": "{\"type\":\"array\",\"items\":{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"format\":\"int64\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Swagger Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/pets",
+          "actionName": "List all pets",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Swagger Petstore > /pets > List all pets > 200 > application/json > default",
+        "request": {
+          "method": "GET",
+          "uri": "/pets",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"code\":0,\"message\":\"\"}",
+          "schema": "{\"required\":[\"code\",\"message\"],\"properties\":{\"code\":{\"type\":\"integer\",\"format\":\"int32\"},\"message\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Swagger Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/pets",
+          "actionName": "List all pets",
+          "exampleName": "200 > application/json > default"
+        }
+      },
+      {
+        "name": "Swagger Petstore > /pets > Create a pet > 201",
+        "request": {
+          "method": "POST",
+          "uri": "/pets",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "201",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Swagger Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/pets",
+          "actionName": "Create a pet",
+          "exampleName": "201"
+        }
+      },
+      {
+        "name": "Swagger Petstore > /pets > Create a pet > 200 > application/json",
+        "request": {
+          "method": "POST",
+          "uri": "/pets",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"code\":0,\"message\":\"\"}",
+          "schema": "{\"required\":[\"code\",\"message\"],\"properties\":{\"code\":{\"type\":\"integer\",\"format\":\"int32\"},\"message\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Swagger Petstore",
+          "resourceGroupName": "",
+          "resourceName": "/pets",
+          "actionName": "Create a pet",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "error",
+        "component": "parametersValidation",
+        "message": "Required URI parameter 'petId' has no example or default value."
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/uri-expansion-annotation.yml": {
+    "transactions": [],
+    "annotations": [
+      {
+        "type": "error",
+        "component": "uriTemplateExpansion",
+        "message": "Failed to parse URI template: /pets/{"
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi3/uri-validation-annotation.yml": {
+    "transactions": [],
+    "annotations": [
+      {
+        "type": "error",
+        "component": "parametersValidation",
+        "message": "Required URI parameter 'id' has no example or default value."
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi30-golden/inputs/edge-cases.yaml": {
+    "transactions": [
+      {
+        "name": "Edge API > Pets collection > List pets > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/pets?limit=5&tags=a,b",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Trace",
+              "value": "t1"
+            },
+            {
+              "name": "Cookie",
+              "value": "sid=abc"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Total",
+              "value": "3"
+            }
+          ],
+          "body": "[{\"id\":1,\"name\":\"Rex\",\"kind\":\"dog\"}]",
+          "schema": "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "Pets collection",
+          "actionName": "List pets",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Edge API > Pets collection > List pets > 200 > application/xml",
+        "request": {
+          "method": "GET",
+          "uri": "/pets?limit=5&tags=a,b",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/xml"
+            },
+            {
+              "name": "X-Trace",
+              "value": "t1"
+            },
+            {
+              "name": "Cookie",
+              "value": "sid=abc"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/xml"
+            },
+            {
+              "name": "X-Total",
+              "value": "3"
+            }
+          ],
+          "body": "<pets/>"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "Pets collection",
+          "actionName": "List pets",
+          "exampleName": "200 > application/xml"
+        }
+      },
+      {
+        "name": "Edge API > Pets collection > List pets > 200 > application/json > default",
+        "request": {
+          "method": "GET",
+          "uri": "/pets?limit=5&tags=a,b",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Trace",
+              "value": "t1"
+            },
+            {
+              "name": "Cookie",
+              "value": "sid=abc"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"code\":0,\"message\":\"\"}",
+          "schema": "{\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"integer\"},\"message\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "Pets collection",
+          "actionName": "List pets",
+          "exampleName": "200 > application/json > default"
+        }
+      },
+      {
+        "name": "Edge API > Pets collection > Create pet > 201 > application/json",
+        "request": {
+          "method": "POST",
+          "uri": "/pets",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Trace",
+              "value": "t1"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}"
+        },
+        "response": {
+          "status": "201",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}",
+          "schema": "{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "Pets collection",
+          "actionName": "Create pet",
+          "exampleName": "201 > application/json"
+        }
+      },
+      {
+        "name": "Edge API > Pets collection > Create pet > 201 > application/json > request application/x-www-form-urlencoded",
+        "request": {
+          "method": "POST",
+          "uri": "/pets",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Trace",
+              "value": "t1"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ],
+          "body": "name=Rex"
+        },
+        "response": {
+          "status": "201",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}",
+          "schema": "{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "Pets collection",
+          "actionName": "Create pet",
+          "exampleName": "201 > application/json > request application/x-www-form-urlencoded"
+        }
+      },
+      {
+        "name": "Edge API > /pets/{petId} > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/pets/42",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}",
+          "schema": "{\"oneOf\":[{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},{\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"integer\"},\"message\":{\"type\":\"string\"}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "/pets/{petId}",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Edge API > /pets/{petId} > PATCH > 204",
+        "request": {
+          "method": "PATCH",
+          "uri": "/pets/override",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/merge-patch+json"
+            }
+          ],
+          "body": "{\"name\":\"\"}"
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "/pets/{petId}",
+          "actionName": "PATCH",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "Edge API > /files/{name}.{ext} > GET > 200 > application/octet-stream",
+        "request": {
+          "method": "GET",
+          "uri": "/files/report.pdf",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/octet-stream"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/octet-stream"
+            }
+          ]
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Edge API",
+          "resourceGroupName": "",
+          "resourceName": "/files/{name}.{ext}",
+          "actionName": "GET",
+          "exampleName": "200 > application/octet-stream"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "GET /pets: response status code range '4XX' is unsupported; no transaction is compiled for it."
+      }
+    ]
+  },
+  "packages/dredd-transactions/test/fixtures/openapi30-golden/inputs/nullable-writeonly.yaml": {
+    "transactions": [
+      {
+        "name": "T > /n > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/n",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"status\":\"a\"}",
+          "schema": "{\"type\":\"object\",\"properties\":{\"status\":{\"type\":[\"string\",\"null\"],\"enum\":[\"a\",\"b\",null]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "T",
+          "resourceGroupName": "",
+          "resourceName": "/n",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "T > /o > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/o",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"owner\":{\"id\":0}}",
+          "schema": "{\"type\":\"object\",\"properties\":{\"owner\":{\"anyOf\":[{\"allOf\":[{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"}}}]},{\"type\":\"null\"}]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "T",
+          "resourceGroupName": "",
+          "resourceName": "/o",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "T > /w > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/w",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"\",\"password\":\"\"}",
+          "schema": "{\"type\":\"object\",\"required\":[\"name\"],\"properties\":{\"name\":{\"type\":\"string\"},\"password\":{\"type\":\"string\",\"writeOnly\":true}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "T",
+          "resourceGroupName": "",
+          "resourceName": "/w",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd-transactions/test/fixtures/openapi30-golden/inputs/proof-api.yaml": {
+    "transactions": [
+      {
+        "name": "Proof API > /items > List items > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/items",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Rate",
+              "value": "0"
+            }
+          ],
+          "body": "[{\"name\":\"\",\"email\":\"\",\"id\":0,\"created\":\"\",\"note\":\"\",\"tags\":[\"\"]}]",
+          "schema": "{\"type\":\"array\",\"items\":{\"allOf\":[{\"type\":\"object\",\"required\":[\"name\",\"email\"],\"properties\":{\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}}},{\"type\":\"object\",\"required\":[\"id\",\"created\",\"note\",\"tags\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"created\":{\"type\":\"string\",\"format\":\"date-time\"},\"note\":{\"type\":[\"string\",\"null\"]},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}]},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Proof API",
+          "resourceGroupName": "",
+          "resourceName": "/items",
+          "actionName": "List items",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Proof API > /items > Create item > 201 > application/json",
+        "request": {
+          "method": "POST",
+          "uri": "/items",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"a\",\"email\":\"a@b.ch\"}"
+        },
+        "response": {
+          "status": "201",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"\",\"email\":\"\",\"id\":0,\"created\":\"\",\"note\":\"\",\"tags\":[\"\"]}",
+          "schema": "{\"allOf\":[{\"type\":\"object\",\"required\":[\"name\",\"email\"],\"properties\":{\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}}},{\"type\":\"object\",\"required\":[\"id\",\"created\",\"note\",\"tags\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"created\":{\"type\":\"string\",\"format\":\"date-time\"},\"note\":{\"type\":[\"string\",\"null\"]},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Proof API",
+          "resourceGroupName": "",
+          "resourceName": "/items",
+          "actionName": "Create item",
+          "exampleName": "201 > application/json"
+        }
+      },
+      {
+        "name": "Proof API > /items/{id} > Get item > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/items/7",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"\",\"email\":\"\",\"id\":0,\"created\":\"\",\"note\":\"\",\"tags\":[\"\"]}",
+          "schema": "{\"allOf\":[{\"type\":\"object\",\"required\":[\"name\",\"email\"],\"properties\":{\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}}},{\"type\":\"object\",\"required\":[\"id\",\"created\",\"note\",\"tags\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"created\":{\"type\":\"string\",\"format\":\"date-time\"},\"note\":{\"type\":[\"string\",\"null\"]},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Proof API",
+          "resourceGroupName": "",
+          "resourceName": "/items/{id}",
+          "actionName": "Get item",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Proof API > /items/{id} > Delete item > 204",
+        "request": {
+          "method": "DELETE",
+          "uri": "/items/7",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Proof API",
+          "resourceGroupName": "",
+          "resourceName": "/items/{id}",
+          "actionName": "Delete item",
+          "exampleName": "204"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/531-produces-consumes.yaml": {
+    "transactions": [
+      {
+        "name": "Blog API > /articles > List articles > 200 > application/hal+json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/articles",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/hal+json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/hal+json; charset=utf-8"
+            }
+          ],
+          "body": "[{\"id\":1,\"title\":\"Creamy cucumber salad\",\"text\":\"Slice cucumbers\",\"_links\":{\"self\":{\"href\":\"/articles/1\"}}}]"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Blog API",
+          "resourceGroupName": "",
+          "resourceName": "/articles",
+          "actionName": "List articles",
+          "exampleName": "200 > application/hal+json; charset=utf-8"
+        }
+      },
+      {
+        "name": "Blog API > /articles > Publish an article > 201 > application/hal+json; charset=utf-8",
+        "request": {
+          "method": "POST",
+          "uri": "/articles",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/hal+json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/hal+json; charset=utf-8"
+            }
+          ],
+          "body": "{\"title\":\"Crispy schnitzel\",\"text\":\"Prepare eggs\"}"
+        },
+        "response": {
+          "status": "201",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/hal+json; charset=utf-8"
+            }
+          ],
+          "body": "{\"id\":2,\"title\":\"Crispy schnitzel\",\"text\":\"Prepare eggs\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Blog API",
+          "resourceGroupName": "",
+          "resourceName": "/articles",
+          "actionName": "Publish an article",
+          "exampleName": "201 > application/hal+json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/apiary.yaml": {
+    "transactions": [
+      {
+        "name": "Machines API > /machines > POST > 202 > application/json",
+        "request": {
+          "method": "POST",
+          "uri": "/machines",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"type\":\"bulldozer\",\"name\":\"willy\"}"
+        },
+        "response": {
+          "status": "202",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"mesage\":\"Accepted\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines",
+          "actionName": "POST",
+          "exampleName": "202 > application/json"
+        }
+      },
+      {
+        "name": "Machines API > /machines > GET > 200 > application/json",
+        "request": {
+          "method": "GET",
+          "uri": "/machines",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"_id\":\"52341870ed55224b15ff07ef\",\"type\":\"bulldozer\",\"name\":\"willy\"}]"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines",
+          "actionName": "GET",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Machines API > /machines/{name} > PUT > 200 > application/json",
+        "request": {
+          "method": "PUT",
+          "uri": "/machines/willy",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"waldo\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"type\":\"bulldozer\",\"name\":\"waldo\",\"_id\":\"5229c6e8e4b0bd7dbb07e29c\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines/{name}",
+          "actionName": "PUT",
+          "exampleName": "200 > application/json"
+        }
+      },
+      {
+        "name": "Machines API > /machines/{name} > GET > 200 > text/plain",
+        "request": {
+          "method": "GET",
+          "uri": "/machines/waldo",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain"
+            }
+          ],
+          "body": "{\n  \"type\": \"bulldozer\",\n  \"name\": \"waldo\",\n  \"_id\": \"5229c6e8e4b0bd7dbb07e29c\"\n}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines/{name}",
+          "actionName": "GET",
+          "exampleName": "200 > text/plain"
+        }
+      },
+      {
+        "name": "Machines API > /machines/{name} > DELETE > 204",
+        "request": {
+          "method": "DELETE",
+          "uri": "/machines/waldo",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines/{name}",
+          "actionName": "DELETE",
+          "exampleName": "204"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/blog/apidesc.openapi3.yaml": {
+    "transactions": [
+      {
+        "name": "Blog API > /articles > List articles > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/articles",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[{\"id\":1,\"title\":\"Creamy cucumber salad\",\"text\":\"Slice cucumbers…\"}]"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Blog API",
+          "resourceGroupName": "",
+          "resourceName": "/articles",
+          "actionName": "List articles",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      },
+      {
+        "name": "Blog API > /articles > Publish an article > 201 > application/json; charset=utf-8",
+        "request": {
+          "method": "POST",
+          "uri": "/articles",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"title\":\"Crispy schnitzel\",\"text\":\"Prepare eggs…\"}"
+        },
+        "response": {
+          "status": "201",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"id\":2,\"title\":\"Crispy schnitzel\",\"text\":\"Prepare eggs…\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Blog API",
+          "resourceGroupName": "",
+          "resourceName": "/articles",
+          "actionName": "Publish an article",
+          "exampleName": "201 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/error-openapi.yaml": {
+    "transactions": [
+      {
+        "name": "Error API > /machines > GET > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/machines",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Error API",
+          "resourceGroupName": "",
+          "resourceName": "/machines",
+          "actionName": "GET",
+          "exampleName": "200"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "error",
+        "component": "apiDescriptionParser",
+        "message": "'Info Object' is missing required property 'version'"
+      }
+    ]
+  },
+  "packages/dredd/test/fixtures/multifile/greeting.yaml": {
+    "transactions": [
+      {
+        "name": "Greeting API > /greeting > GET > 200 > text/plain; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/greeting",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": "Howdy!\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Greeting API",
+          "resourceGroupName": "",
+          "resourceName": "/greeting",
+          "actionName": "GET",
+          "exampleName": "200 > text/plain; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/multifile/message.yaml": {
+    "transactions": [
+      {
+        "name": "Message API > /message > GET > 200 > text/plain; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/message",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": "Hello World!\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Message API",
+          "resourceGroupName": "",
+          "resourceName": "/message",
+          "actionName": "GET",
+          "exampleName": "200 > text/plain; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/multifile/name.yaml": {
+    "transactions": [
+      {
+        "name": "Name API > /name > GET > 200 > text/plain; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/name",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": "Adam\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Name API",
+          "resourceGroupName": "",
+          "resourceName": "/name",
+          "actionName": "GET",
+          "exampleName": "200 > text/plain; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/openapi30-json-schema.yml": {
+    "transactions": [
+      {
+        "name": "OpenAPI 3.0 JSON Schema fixture > /resource > Get resource > 404 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "404",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"title\":\"\",\"status\":0,\"detail\":\"\"}",
+          "schema": "{\"type\":\"object\",\"required\":[\"title\",\"status\"],\"properties\":{\"title\":{\"type\":\"string\"},\"status\":{\"type\":\"integer\"},\"detail\":{\"type\":[\"string\",\"null\"]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "OpenAPI 3.0 JSON Schema fixture",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Get resource",
+          "exampleName": "404 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/openapi30-schema-edge-cases.yml": {
+    "transactions": [
+      {
+        "name": "OpenAPI 3.0 edge-case schemas > /ref > Ref response > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/ref",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"id\":0,\"label\":\"\"}",
+          "schema": "{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":[\"string\",\"null\"]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "OpenAPI 3.0 edge-case schemas",
+          "resourceGroupName": "",
+          "resourceName": "/ref",
+          "actionName": "Ref response",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      },
+      {
+        "name": "OpenAPI 3.0 edge-case schemas > /allof > AllOf response > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/allof",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"id\":0,\"label\":\"\",\"extra\":false}",
+          "schema": "{\"allOf\":[{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":[\"string\",\"null\"]}}},{\"type\":\"object\",\"properties\":{\"extra\":{\"type\":\"boolean\"}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "OpenAPI 3.0 edge-case schemas",
+          "resourceGroupName": "",
+          "resourceName": "/allof",
+          "actionName": "AllOf response",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      },
+      {
+        "name": "OpenAPI 3.0 edge-case schemas > /array > Array response > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/array",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[{\"id\":0,\"label\":\"\"}]",
+          "schema": "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":[\"string\",\"null\"]}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "OpenAPI 3.0 edge-case schemas",
+          "resourceGroupName": "",
+          "resourceName": "/array",
+          "actionName": "Array response",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/regression-893.yaml": {
+    "transactions": [
+      {
+        "name": "Colors API > /resource > GET > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "GET",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/regression-897-body.yaml": {
+    "transactions": [
+      {
+        "name": "Colors API > /resource > GET > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/resource",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "GET",
+          "exampleName": "200"
+        }
+      },
+      {
+        "name": "Colors API > /resource.csv > GET > 200 > text/csv; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.csv",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.csv",
+          "actionName": "GET",
+          "exampleName": "200 > text/csv; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/regression-897-schema.yaml": {
+    "transactions": [
+      {
+        "name": "Colors API > /resource > GET > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/resource",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "GET",
+          "exampleName": "200"
+        }
+      },
+      {
+        "name": "Colors API > /resource.csv > GET > 200 > text/csv; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.csv",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "body": "name,color\nHonza,green\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Colors API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.csv",
+          "actionName": "GET",
+          "exampleName": "200 > text/csv; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/request/application-octet-stream.yaml": {
+    "transactions": [
+      {
+        "name": "Testing 'application/octet-stream' Request API > /binary > POST > 200",
+        "request": {
+          "method": "POST",
+          "uri": "/binary",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/octet-stream"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Testing 'application/octet-stream' Request API",
+          "resourceGroupName": "",
+          "resourceName": "/binary",
+          "actionName": "POST",
+          "exampleName": "200"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/request/image-png.yaml": {
+    "transactions": [
+      {
+        "name": "Testing 'image/png' Request API > /image.png > PUT > 200",
+        "request": {
+          "method": "PUT",
+          "uri": "/image.png",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Testing 'image/png' Request API",
+          "resourceGroupName": "",
+          "resourceName": "/image.png",
+          "actionName": "PUT",
+          "exampleName": "200"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/response/204-205-body.yaml": {
+    "transactions": [
+      {
+        "name": "My API > /204-without-body > GET > 204",
+        "request": {
+          "method": "GET",
+          "uri": "/204-without-body",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "My API",
+          "resourceGroupName": "",
+          "resourceName": "/204-without-body",
+          "actionName": "GET",
+          "exampleName": "204"
+        }
+      },
+      {
+        "name": "My API > /205-without-body > GET > 205",
+        "request": {
+          "method": "GET",
+          "uri": "/205-without-body",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "205",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "My API",
+          "resourceGroupName": "",
+          "resourceName": "/205-without-body",
+          "actionName": "GET",
+          "exampleName": "205"
+        }
+      },
+      {
+        "name": "My API > /204-with-body > GET > 204 > text/plain; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/204-with-body",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "204",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": "test\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "My API",
+          "resourceGroupName": "",
+          "resourceName": "/204-with-body",
+          "actionName": "GET",
+          "exampleName": "204 > text/plain; charset=utf-8"
+        }
+      },
+      {
+        "name": "My API > /205-with-body > GET > 205 > text/plain; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/205-with-body",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "205",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": "test\n"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "My API",
+          "resourceGroupName": "",
+          "resourceName": "/205-with-body",
+          "actionName": "GET",
+          "exampleName": "205 > text/plain; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/response/binary.yaml": {
+    "transactions": [
+      {
+        "name": "Images API > /image.png > GET > 200 > image/png",
+        "request": {
+          "method": "GET",
+          "uri": "/image.png",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "image/png"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ]
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Images API",
+          "resourceGroupName": "",
+          "resourceName": "/image.png",
+          "actionName": "GET",
+          "exampleName": "200 > image/png"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/response/empty-body-empty-schema.yaml": {
+    "transactions": [
+      {
+        "name": "My API > /resource.json > GET > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.json",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "My API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.json",
+          "actionName": "GET",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      },
+      {
+        "name": "My API > /resource.csv > GET > 200 > text/csv; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/resource.csv",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/csv; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/csv; charset=utf-8"
+            }
+          ]
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "My API",
+          "resourceGroupName": "",
+          "resourceName": "/resource.csv",
+          "actionName": "GET",
+          "exampleName": "200 > text/csv; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/any-content-guard-pattern-matching.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource?token=5229c6e8e4b0bd7dbb07e29c",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Authorization",
+              "value": "token 5229c6e8e4b0bd7dbb07e29c"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "'Parameter Object' 'name' in location 'header' should not be 'Accept', 'Content-Type' or 'Authorization'"
+      }
+    ]
+  },
+  "packages/dredd/test/fixtures/sanitation/any-content-pattern-matching.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource?token=5229c6e8e4b0bd7dbb07e29c",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Authorization",
+              "value": "token 5229c6e8e4b0bd7dbb07e29c"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "'Parameter Object' 'name' in location 'header' should not be 'Accept', 'Content-Type' or 'Authorization'"
+      }
+    ]
+  },
+  "packages/dredd/test/fixtures/sanitation/entire-response-body.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/plain-text-response-body.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > text/plain; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "text/plain"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            }
+          ],
+          "body": "token=5229c6e8e4b0bd7dbb07e29c"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > text/plain; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/request-body-attribute.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/response-headers.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Authorization",
+              "value": "token 5229c6e8e4b0bd7dbb07e29c"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/transaction-erroring-hooks.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/transaction-marked-failed-after.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/transaction-marked-failed-before.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/transaction-marked-skipped.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/transaction-passing.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/sanitation/transaction-secured-erroring-hooks.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/single-get-path.yaml": {
+    "transactions": [
+      {
+        "name": "Machines API > /machines/caterpillar > GET > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/machines/caterpillar",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"type\":\"bulldozer\",\"name\":\"caterpillar\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines/caterpillar",
+          "actionName": "GET",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/single-get-uri-template.yaml": {
+    "transactions": [
+      {
+        "name": "Machines API > /machines/{name} > GET > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/machines/willy",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"type\":\"bulldozer\",\"name\":\"willy\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines/{name}",
+          "actionName": "GET",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/single-get.yaml": {
+    "transactions": [
+      {
+        "name": "Machines API > /machines > Get Machines > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/machines",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[{\"type\":\"bulldozer\",\"name\":\"willy\"}]"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Machines API",
+          "resourceGroupName": "",
+          "resourceName": "/machines",
+          "actionName": "Get Machines",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "packages/dredd/test/fixtures/warning-openapi.yaml": {
+    "transactions": [
+      {
+        "name": "Warning API > /machines > GET > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "GET",
+          "uri": "/machines",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[{\"type\":\"bulldozer\",\"name\":\"willy\"}]"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Warning API",
+          "resourceGroupName": "",
+          "resourceName": "/machines",
+          "actionName": "GET",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "'Parameter Object' 'name' in location 'header' should not be 'Accept', 'Content-Type' or 'Authorization'"
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+openapi: 3.0.3
+info: {title: Edge API, version: '1'}
+servers:
+  - url: http://api.example.com/v1
+paths:
+  /pets:
+    summary: Pets collection
+    parameters:
+      - {name: X-Trace, in: header, required: true, schema: {type: string}, example: t1}
+    get:
+      summary: List pets
+      parameters:
+        - {name: limit, in: query, required: true, schema: {type: integer, minimum: 1, exclusiveMinimum: true}, example: 5}
+        - {name: tags, in: query, required: false, schema: {type: array, items: {type: string}}, style: form, explode: false, example: [a, b]}
+        - {name: sid, in: cookie, required: true, schema: {type: string}, example: abc}
+      responses:
+        '200':
+          description: ok
+          headers:
+            X-Total: {required: true, schema: {type: integer}, example: 3}
+            X-Optional: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Pet'}}
+              examples:
+                one: {value: [{id: 1, name: Rex, kind: dog}]}
+            application/xml:
+              schema: {type: string}
+              example: '<pets/>'
+        '4XX':
+          description: client error
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Error'}
+        default:
+          description: error
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+    post:
+      summary: Create pet
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Pet'}
+          application/x-www-form-urlencoded:
+            schema: {type: object, properties: {name: {type: string}}}
+            example: {name: Rex}
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Pet'}
+  /pets/{petId}:
+    parameters:
+      - {name: petId, in: path, required: true, schema: {type: integer, format: int64}, example: 42}
+    get:
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/Pet'
+                  - $ref: '#/components/schemas/Error'
+    patch:
+      parameters:
+        - {name: petId, in: path, required: true, schema: {type: string}, example: override}
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema: {type: object, properties: {name: {type: string, readOnly: false}}}
+      responses:
+        '204': {description: updated}
+  /files/{name}.{ext}:
+    get:
+      parameters:
+        - {name: name, in: path, required: true, schema: {type: string}, example: report}
+        - {name: ext, in: path, required: true, schema: {type: string, enum: [pdf, txt]}}
+      responses:
+        '200':
+          description: file
+          content:
+            application/octet-stream: {}
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [id, name]
+      properties:
+        id: {type: integer, readOnly: true}
+        name: {type: string, minLength: 1, default: Rex}
+        kind: {type: string, enum: [dog, cat], nullable: true}
+        born: {type: string, format: date}
+        weight: {type: number, maximum: 100, exclusiveMaximum: true}
+        extra: {type: object, additionalProperties: {type: string}}
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code: {type: integer}
+        message: {type: string}

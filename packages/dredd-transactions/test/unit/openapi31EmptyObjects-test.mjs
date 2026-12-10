@@ -64,7 +64,22 @@ function document(version, pathItem) {
       assert.equal(result.transactions[0].response.status, '200');
     });
 
-    ['1', '1,2', 'a.b', 'x{y'].forEach((name) => {
+    it('rejects a path template with an unclosed brace', async () => {
+      const result = await compileSource(document(version, [
+        "'/v/{x{y}':",
+        '  get:',
+        '    responses:',
+        "      '200': {description: ok}",
+      ]));
+      assert.lengthOf(result.transactions, 0);
+      assert.deepEqual(
+        result.annotations.map((a) => [a.type, a.component, a.message, a.name]),
+        [['error', 'uriTemplateExpansion', 'Failed to parse URI template: /v/{x{y}',
+          'API > /v/{x{y}']],
+      );
+    });
+
+    ['1', '1,2', 'a.b'].forEach((name) => {
       it(`expands a path parameter named '${name}'`, async () => {
         const result = await compileSource(document(version, [
           `'/v/{${name}}':`,

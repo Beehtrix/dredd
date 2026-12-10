@@ -1,53 +1,11 @@
 # Dredd Transactions
 
-Dredd Transactions library compiles _HTTP Transactions_ (simple Request-Response pairs) from API description document.
+Dredd Transactions turns an OpenAPI 3.0, 3.1 or 3.2 description into _HTTP
+transactions_: request and expected-response pairs that
+[Dredd][dredd] sends to an API and checks.
 
-## Maintained Fork
-
-This package is maintained in the [stacklych/dredd](https://github.com/stacklych/dredd) fork. The original Apiary repository was archived on November 8, 2024. The package name remains `dredd-transactions` in source metadata for compatibility with the existing workspace and import paths; scoped package publishing should be handled as a separate release migration.
-
-> **Note:** To better understand _emphasized_ terms in this documentation, please refer to the [Glossary of Terms][api-blueprint-glossary]. All data structures are described using the [MSON][mson-spec] format.
-
-This project supersedes [Blueprint Transactions][blueprint-transactions] library.
-
-## Features
-
-- Inherits parameters from parent _Resource_ and _Action_ sections.
-- Expands _URI Templates_.
-- Warns on undefined placeholders in _URI Templates_ (both query and path).
-- Validates URI parameter types.
-- Selects first _Request_ and first _Response_ if multiple are specified in the API description document.
-- Compiles OpenAPI 3.1 and 3.2 response-testing transactions from paths and operations.
-
-### OpenAPI 3.1 and 3.2 Support
-
-OpenAPI 3.1 and 3.2 documents are compiled through a dedicated compiler path instead of the legacy API Elements OpenAPI 3 parser. Both versions share that path. The supported subset includes:
-
-- path and query parameters using `example`, first `examples` entry, schema `example`, `default`, `const`, or first `enum` value; an operation-level parameter overrides a path-level parameter with the same name and location; a required parameter without a value is reported as an error and its operation produces no transactions
-- path `simple`, `label` and `matrix`, and query `form`, `spaceDelimited`, `pipeDelimited` and `deepObject` serialization, including arrays, objects, and `explode`
-- header and cookie parameters that carry an explicit value
-- request bodies for each declared media type, using explicit or schema-derived examples; `application/x-www-form-urlencoded` objects are form-encoded
-- responses for each declared media type, each transaction sending a matching `Accept` header; response headers are checked only when `required: true`; status code ranges such as `2XX` are reported and skipped
-- simple local `$ref` values, keeping keywords next to a `$ref`
-- response schemas for JSON media types only, validated with the JSON Schema dialect they declare (2020-12, 2019-09, or draft-07)
-
-OpenAPI 3.2 documents additionally support:
-
-- the `query` (QUERY) method and the `additionalOperations` map, both of which produce transactions
-- `in: querystring` parameters, where the whole query string comes from the parameter's `content` — an object is form-encoded, or an example `serializedValue` is used verbatim
-
-Streaming and sequential media in OpenAPI 3.2 — a media type carrying `itemSchema`, or Server-Sent Events via `text/event-stream` — is reported with a warning and is not validated as a stream.
-
-For response schemas, Dredd Transactions preserves schema-level `$schema`, otherwise uses root `jsonSchemaDialect`, otherwise uses the OpenAPI 3.1 Schema Object dialect URI `https://spec.openapis.org/oas/3.1/dialect/base`. OpenAPI 3.2 reuses the OpenAPI 3.1 Schema Object dialect.
-
-The compiler does not implement every OpenAPI 3.1 feature. External references, callbacks, links, webhooks, and multipart encoding objects are not yet covered.
-
-### Deprecated Features
-
-- Compiles [Transaction Name][transaction-object-spec] string (vague identifier) for each _Transaction_.
-- Provides [Transaction Origin][transaction-object-spec] with pointers to [API Elements][api-elements] derived from the original API description document.
-
-> **Note:** These features are to be superseded by whatever comes out of the proposal in [apiaryio/dredd#227](https://github.com/apiaryio/dredd/issues/227).
+This package is part of the [stacklych/dredd](https://github.com/stacklych/dredd)
+monorepo, a maintained fork of the archived Apiary Dredd.
 
 ## Installation
 
@@ -55,149 +13,126 @@ The compiler does not implement every OpenAPI 3.1 feature. External references, 
 npm install @stacklych/dredd-transactions
 ```
 
-## Development
-
-Dredd Transactions library is written in JavaScript (ES2015+).
+Requires Node.js 22.22.2 or later. The package is an ES module.
 
 ## Usage
 
-### `parse`
-
-Parses given OpenAPI 3.0, OpenAPI 3.1, or OpenAPI 3.2 description document into API Elements
-with options specific to Dredd. Documents in an unrecognized format produce an
-[API Elements][api-elements] error annotation. Turns any parser failures,
-including the unexpected ones, into [API Elements][api-elements] annotations.
-
 ```javascript
-const parse = require('dredd-transactions/parse');
-// const { parse } = require('dredd-transactions');
+import { parse, compile } from '@stacklych/dredd-transactions';
 
-parse('openapi: "3.0.0"\n...', (error, parseResult) => {
-  // ...
+parse(source, (error, { mediaType, apiElements }) => {
+  const { transactions, annotations } = compile(mediaType, apiElements, './openapi.yaml');
 });
 ```
 
-### `compile`
+`source` is the description as a string, in YAML or JSON. `parse()` calls back
+synchronously and does not throw on a bad document: problems become
+annotations. The third argument of `compile()` is the file name used in
+transaction origins.
 
-Compiles _HTTP Transactions_ from given [API Elements][api-elements]. _HTTP Transactions_ are a backbone data structure to Dredd.
+## How it works
 
-```javascript
-const compile = require('dredd-transactions/compile');
-// const { compile } = require('dredd-transactions');
+| Step | What happens |
+|---|---|
+| Read | YAML or JSON is read with the [`yaml`](https://eemeli.org/yaml/) package, keeping line and column numbers. A syntax error becomes an `error` annotation. |
+| Check (3.0) | OpenAPI 3.0 documents are checked against the official OpenAPI 3.0 JSON Schema. A missing required property is an `error`; any other problem (an unknown key, a wrong type) is a `warning`. |
+| Convert (3.0) | 3.0 schemas are rewritten into the 3.1 form: `nullable`, boolean `exclusiveMinimum`/`exclusiveMaximum`, keywords next to `$ref` dropped. |
+| Compile | One compiler for all three versions turns each operation, request media type and response media type into a transaction. |
 
-const compileResult = compile(mediaType, apiElements, filename);
+Any other document (OpenAPI 2.0/Swagger, API Blueprint, an unknown `openapi`
+version) gives one `error` annotation: `Unrecognized API description format`.
+
+## What is supported
+
+- Parameters (path, query, header, cookie) with a value from `example`, the
+  first `examples` entry, or the schema's `example`, `default`, `const` or first
+  `enum` value. An operation parameter replaces a path-level parameter with the
+  same `name` and `in`. A required parameter without a value is an `error`, and
+  its operation produces no transactions.
+- Path `simple`, `label` and `matrix`; query `form`, `spaceDelimited`,
+  `pipeDelimited` and `deepObject`; arrays, objects and `explode`.
+- Request bodies for each media type, from an explicit example or a value built
+  from the schema; `application/x-www-form-urlencoded` objects are form-encoded.
+- Responses for each media type, each transaction sending a matching `Accept`
+  header. Response headers are expected only when `required: true`. Status
+  ranges such as `2XX` are reported and skipped. A `default` response is tested
+  as `200` against its own schema.
+- Local `$ref` values. In 3.1/3.2, keywords next to a `$ref` apply too.
+- Response schemas for JSON media types (`application/json`, `+json`), with the
+  dialect the document declares (`$schema`, then `jsonSchemaDialect`, then the
+  OpenAPI 3.1 dialect).
+- OpenAPI 3.2: the `query` method, `additionalOperations`, and
+  `in: querystring` parameters. Streaming media (`itemSchema`,
+  `text/event-stream`) is reported with a warning and not validated as a stream.
+
+Not covered yet: external references, callbacks, links, webhooks, multipart
+encoding objects.
+
+### OpenAPI 3.0 specifics
+
+- A property that is `required` and `writeOnly` is not required in responses.
+- `nullable: true` also allows `null` in an `enum`, and in a schema with no
+  `type` (for example only `allOf` or `$ref`).
+- Transaction names use summaries (see [Transaction names][names]); 3.1 and 3.2
+  names use the path and method.
+- A `{name}` in the path with no declared parameter is a `warning`, and the
+  operation is skipped; in 3.1/3.2 it is an `error`.
+
+## Data structures
+
+### Parse result
+
+| Field | Type | Meaning |
+|---|---|---|
+| `mediaType` | string | Always `application/vnd.oai.openapi` |
+| `apiElements.annotations` | array of [Annotation](#annotation) | Problems found while reading and checking |
+| `apiElements.openapi` | object or `undefined` | The document to compile; `undefined` when it could not be read |
+
+`apiElements` keeps its historical name; it is a plain object, not API Elements.
+
+### Compile result
+
+| Field | Type | Meaning |
+|---|---|---|
+| `mediaType` | string | As above |
+| `transactions` | array of [Transaction](#transaction) | The compiled transactions |
+| `annotations` | array of [Annotation](#annotation) | Parse annotations first, then compiler ones |
+
+### Transaction
+
+| Field | Type | Meaning |
+|---|---|---|
+| `name` | string | Unique name used by hooks and `--only`, e.g. `My API > /items > GET > 200 > application/json` |
+| `origin` | object | The parts of the name: `filename`, `apiName`, `resourceGroupName` (always empty), `resourceName`, `actionName`, `exampleName` |
+| `request.method` | string | HTTP method |
+| `request.uri` | string | Path and query, parameters filled in |
+| `request.headers` | array of `{ name, value }` | In order, original casing |
+| `request.body` | string | Request body, or `''` |
+| `response.status` | string | Expected status code |
+| `response.headers` | array of `{ name, value }` | Expected headers |
+| `response.body` | string, optional | Example body |
+| `response.schema` | string, optional | JSON Schema of the body, as a JSON string |
+
+### Annotation
+
+| Field | Type | Meaning |
+|---|---|---|
+| `type` | `error` or `warning` | Dredd stops on any `error` |
+| `component` | `apiDescriptionParser`, `parametersValidation` or `uriTemplateExpansion` | Where it came from |
+| `message` | string | Human-readable text |
+| `location` | `[[line, column], [line, column]]` or `null` | 1-based start and end (end exclusive), when known |
+| `name`, `origin` | string, object | On compiler annotations (`parametersValidation`, `uriTemplateExpansion`): the operation it is about |
+
+## Development
+
+```
+yarn workspace @stacklych/dredd-transactions test
 ```
 
-> **Note:** The `filename` argument is optional and about to get deprecated, see [#6][filename-deprecation]
-
-## Data Structures
-
-<a name="parse-result-object"></a>
-
-### Parse Result (object)
-
-Result of parsing.
-
-- `mediaType`: `application/vnd.oai.openapi` (string, default, nullable) - Media type of the input format, can be empty in case of some fatal errors
-- `apiElements` ([API Elements][api-elements]) - API Elements parse result
-
-<a name="compile-result-object"></a>
-
-### Compile Result (object)
-
-Result of compilation. Alongside compiled [Transaction][transaction-object-spec] objects contains also errors and warnings, mainly from API description parser.
-
-- `mediaType`: `application/vnd.oai.openapi` (string, default, nullable) - Media type of the input format, defaults to the OpenAPI media type. Can be empty in case of some fatal errors.
-- `transactions` (array[[Transaction][transaction-object-spec]]) - Compiled _HTTP Transactions_.
-- `annotations` (array[[Annotation][annotation-object-spec]]) - Errors and warnings which occurred during parsing of the API description or during compilation of transactions.
-
-<a name="transaction-object"></a>
-
-### Transaction (object)
-
-Represents a single _HTTP Transaction_ (Request-Response pair) and its location in the API description document. The location is provided in two forms, both **deprecated** as of now:
-
-- `name` - String representation, both human- and machine-readable.
-- `origin` - Object of references to nodes of [API Elements][api-elements] derived from the original API description document.
-
-> **Note:** These two forms of locating HTTP Transactions are to be superseded by whatever comes out of the proposal in [apiaryio/dredd#227](https://github.com/apiaryio/dredd/issues/227).
-
-### Properties
-
-- request (object) - HTTP Request as described in API description document.
-    - method
-    - uri: `/message` (string) - Informative URI of the Request.
-    - headers (array) - List of HTTP headers in their original order, with the original casing of the header name, including multiple headers of the same name.
-        - (object)
-            - name: `Content-Type` (string)
-            - value: `text/plain` (string)
-    - body: `Hello world!\n` (string)
-- response (object) - Expected HTTP Response as described in API description document.
-    - status: `200` (string)
-    - headers (array) - List of HTTP headers in their original order, with the original casing of the header name, including multiple headers of the same name.
-        - (object)
-            - name: `Content-Type` (string)
-            - value: `text/plain` (string)
-    - body (string, optional)
-    - schema (string, optional)
-
-### Deprecated Properties
-
-- name: `Hello world! > Retrieve Message` (string) - Transaction Name, non-deterministic breadcrumb location of the HTTP Transaction within the API description document.
-- origin (object) - Object of references to nodes of [API Elements][api-elements] derived from the original API description document.
-    - filename: `./api-description.yaml` (string)
-    - apiName: `My Api` (string)
-    - resourceGroupName: `Greetings` (string)
-    - resourceName: `Hello, world!` (string)
-    - actionName: `Retrieve Message` (string)
-    - exampleName: `First example` (string)
-
-> **Note:** These properties are to be superseded by whatever comes out of the proposal in [apiaryio/dredd#227](https://github.com/apiaryio/dredd/issues/227).
-
-<a name="annotation-object"></a>
-
-### Annotation (object)
-
-Description of an error or warning which occurred during parsing of the API description or during compilation of transactions.
-
-#### Properties
-
-- type (enum[string])
-    - `error`
-    - `warning`
-- component (enum[string]) - In which component of the compilation process the annotation occurred
-    - `apiDescriptionParser`
-    - `parametersValidation`
-    - `uriTemplateExpansion`
-- message (string) - Textual annotation. This is – in most cases – a human-readable message to be displayed to user
-- location (array, fixed, nullable) - Location of the annotation in the source file, represented by a single range of line and column number pairs if available, or by `null` otherwise
-    - (array) - Start location
-        - (number) - Line number
-        - (number) - Column number
-    - (array) - End location
-        - (number) - Line number
-        - (number) - Column number
-
-### Deprecated Properties
-
-- name: `Hello world! > Retrieve Message` (string) - Transaction Name, non-deterministic breadcrumb location of the relevant HTTP Transaction within the API description document.
-- origin (object) - Object of references to nodes of [API Elements][api-elements] derived from the original API description document.
-    - filename: `./api-description.yaml` (string)
-    - apiName: `My Api` (string)
-    - resourceGroupName: `Greetings` (string)
-    - resourceName: `Hello, world!` (string)
-    - actionName: `Retrieve Message` (string)
-    - exampleName: `First example` (string)
-
-> **Note:** These properties are to be superseded by whatever comes out of the proposal in [apiaryio/dredd#227](https://github.com/apiaryio/dredd/issues/227).
+Every tracked OpenAPI 3.0 document in the repository is compiled and compared
+with `test/fixtures/openapi30-golden/snapshot.json`. After an intended change
+to 3.0 output, run `node scripts/update-openapi30-snapshot.mjs` and review the
+diff.
 
 [dredd]: https://stacklych.github.io/dredd/
-[mson-spec]: https://github.com/apiaryio/mson
-[api-elements]: http://api-elements.readthedocs.org/
-[api-blueprint-glossary]: https://github.com/apiaryio/api-blueprint/blob/master/Glossary%20of%20Terms.md
-[blueprint-transactions]: https://github.com/apiaryio/blueprint-transactions/
-[filename-deprecation]: https://github.com/apiaryio/dredd-transactions/issues/6
-[compile-result-object-spec]: #compile-result-object
-[transaction-object-spec]: #transaction-object
-[annotation-object-spec]: #annotation-object
-[source-map]: https://github.com/refractproject/refract-spec/blob/master/namespaces/parse-result-namespace.md#source-map-element
+[names]: https://stacklych.github.io/dredd/hooks/index.html#transaction-names

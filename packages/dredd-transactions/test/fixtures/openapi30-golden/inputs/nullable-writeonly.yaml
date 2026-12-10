@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info: {title: T, version: '1'}
+paths:
+  /n:
+    get:
+      responses:
+        '200': {description: ok, content: {application/json: {schema: {type: object, properties: {status: {type: string, nullable: true, enum: [a, b]}}}}}}
+  /o:
+    get:
+      responses:
+        '200': {description: ok, content: {application/json: {schema: {type: object, properties: {owner: {nullable: true, allOf: [{$ref: '#/components/schemas/U'}]}}}}}}
+  /w:
+    get:
+      responses:
+        '200': {description: ok, content: {application/json: {schema: {type: object, required: [name, password], properties: {name: {type: string}, password: {type: string, writeOnly: true}}}}}}
+components:
+  schemas:
+    U: {type: object, properties: {id: {type: integer}}}

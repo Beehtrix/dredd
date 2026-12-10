@@ -1,86 +1,100 @@
-import fury from '@apielements/core';
-import yaml from 'yaml-js';
-import openapi3Parser from '@apielements/openapi3-parser';
+// Parses an OpenAPI 3.0, 3.1 or 3.2 description (YAML or JSON) for the
+// compiler. All three versions go through the in-house compiler
+// (compile/openapi31.js); 3.0 documents are first checked against the official
+// OpenAPI 3.0 schema and have their schemas rewritten into the 3.1 form
+// (compile/openapi30.js, #190).
+//
+// The callback receives `{ mediaType, apiElements }`. `apiElements` is kept as
+// the name of the field Dredd passes to compile(); it is a plain object:
+//
+//   {
+//     annotations: [{ type, component, message, location }],
+//     openapi: { document, source, openapi30 } | undefined,
+//   }
 
-fury.use(openapi3Parser);
+import YAML from 'yaml';
 
-const { Annotation, SourceMap, ParseResult } = fury.minim.elements;
+import { upgradeOpenAPI30 } from '../compile/openapi30.js';
+import validateOpenAPI30 from './validateOpenAPI30.js';
 
-function createAnnotation(type, message) {
-  const element = new Annotation(message);
-  element.classes.push(type);
-  element.attributes.set('sourceMap', [
-    new SourceMap([[0, 1]]),
-  ]);
-  return element;
+const MEDIA_TYPE = 'application/vnd.oai.openapi';
+
+function createLocator(yamlDocument, lineCounter) {
+  const position = (offset) => {
+    const { line, col } = lineCounter.linePos(offset);
+    return [line, col];
+  };
+  return (path, key) => {
+    try {
+      let node = path.length ? yamlDocument.getIn(path, true) : yamlDocument.contents;
+      if (key !== undefined && node && Array.isArray(node.items)) {
+        const pair = node.items.find((item) => item.key && item.key.value === key);
+        node = pair ? pair.key : node;
+      }
+      if (!node || !node.range) {
+        return null;
+      }
+      return [position(node.range[0]), position(node.range[1])];
+    } catch (e) {
+      return null;
+    }
+  };
 }
 
 function parse(apiDescription, callback) {
-  let document;
-  try {
-    document = yaml.load(apiDescription);
-  } catch (e) {
-    // Let the OpenAPI 3 parser produce the public parse annotations.
-    document = undefined;
-  }
+  const annotations = [];
+  const result = () => ({ mediaType: MEDIA_TYPE, apiElements: { annotations, openapi: undefined } });
 
-  const version = document && document.openapi;
-  // OpenAPI 3.1 and 3.2 share the same schema model (JSON Schema 2020-12 and the
-  // OAS 3.1 dialect), so both go through the in-house compiler path instead of
-  // the API Elements adapter (which targets 3.0).
-  if (typeof version === 'string' && /^3\.[12]\.\d+$/.test(version)) {
-    const apiElements = new ParseResult([]);
-    apiElements.openapi31 = { document, source: apiDescription };
-    callback(null, {
-      mediaType: 'application/vnd.oai.openapi',
-      apiElements,
+  const lineCounter = new YAML.LineCounter();
+  const yamlDocument = YAML.parseDocument(String(apiDescription), {
+    lineCounter, prettyErrors: false, uniqueKeys: false,
+  });
+
+  if (yamlDocument.errors.length) {
+    yamlDocument.errors.forEach((error) => {
+      const [start, end] = error.pos || [];
+      annotations.push({
+        type: 'error',
+        component: 'apiDescriptionParser',
+        message: `YAML Syntax: ${error.message.split('\n')[0]}`,
+        location: typeof start === 'number'
+          ? [Object.values(lineCounter.linePos(start)), Object.values(lineCounter.linePos(end))]
+          : null,
+      });
     });
+    callback(null, result());
     return;
   }
 
-  const adapters = fury.detect(apiDescription);
-  if (!adapters.length) {
-    const apiElements = new ParseResult([]);
-    apiElements.push(createAnnotation(
-      'error', (
-        'Unrecognized API description format. '
-        + 'Only OpenAPI 3.0, 3.1, and 3.2 descriptions are supported.'
-      )
-    ));
-    callback(null, {
-      mediaType: 'application/vnd.oai.openapi',
-      apiElements,
+  const document = yamlDocument.toJS({ maxAliasCount: 1000 });
+  const version = document && typeof document === 'object' ? document.openapi : undefined;
+  const isOpenAPI30 = typeof version === 'string' && /^3\.0\.\d+(-.+)?$/.test(version);
+  const isOpenAPI31 = typeof version === 'string' && /^3\.[12]\.\d+(-.+)?$/.test(version);
+
+  if (!isOpenAPI30 && !isOpenAPI31) {
+    annotations.push({
+      type: 'error',
+      component: 'apiDescriptionParser',
+      message: 'Unrecognized API description format. '
+        + 'Only OpenAPI 3.0, 3.1, and 3.2 descriptions are supported.',
+      location: null,
     });
+    callback(null, result());
     return;
   }
 
-  const mediaType = adapters[0].mediaTypes[0];
+  if (isOpenAPI30) {
+    annotations.push(...validateOpenAPI30(document, createLocator(yamlDocument, lineCounter)));
+  }
 
-  fury.parse({
-    source: apiDescription,
-    mediaType,
-    generateSourceMap: true,
-  }, (err, parseResult) => {
-    const apiElements = parseResult || new ParseResult([]);
-
-    if (err && !parseResult) {
-      // The condition should be only 'if (err)'
-      // https://github.com/apiaryio/api-elements.js/issues/167
-      apiElements.unshift(createAnnotation(
-        'error', (
-          `Could not parse API description: ${err.message}`
-        )
-      ));
-    }
-
-    // The API Elements adapter does not expose OpenAPI 3.0 response body
-    // schemas to the compiler. Keep the source document around so the compiler
-    // can attach them for data-type validation.
-    if (typeof version === 'string' && /^3\.0\.\d+$/.test(version)) {
-      apiElements.openapi3Document = { document, source: apiDescription };
-    }
-
-    callback(null, { mediaType, apiElements });
+  callback(null, {
+    mediaType: MEDIA_TYPE,
+    apiElements: {
+      annotations,
+      openapi: isOpenAPI30
+        ? { document: upgradeOpenAPI30(document), source: apiDescription, openapi30: true }
+        : { document, source: apiDescription },
+    },
   });
 }
 

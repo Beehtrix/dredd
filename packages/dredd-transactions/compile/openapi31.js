@@ -1,5 +1,6 @@
 import compileTransactionName from './compileTransactionName.js';
 import disambiguateNames from './disambiguateNames.js';
+import { stripWriteOnlyFromRequired } from './openapi30.js';
 
 // `query` is the OpenAPI 3.2 QUERY operation (a safe, idempotent method that
 // may carry a request body). Other non-fixed-field methods arrive via the
@@ -448,7 +449,10 @@ function serializeQuerystringParameter(document, parameter) {
   return encodePart(value);
 }
 
-function compileParameters(document, pathTemplate, parameters, annotations) {
+function compileParameters(document, pathTemplate, parameters, annotations, options = {}) {
+  // Path parameter names already reported, so a leftover `{name}` is not
+  // reported twice (#186).
+  const reportedPathNames = new Set();
   let uri = pathTemplate;
   const query = [];
   const warn = (message) => annotations.push({
@@ -477,6 +481,9 @@ function compileParameters(document, pathTemplate, parameters, annotations) {
     const value = explicitParameterValue(document, resolvedParameter);
     if (typeof value === 'undefined') {
       if (resolvedParameter.in === 'path' || resolvedParameter.required) {
+        if (resolvedParameter.in === 'path') {
+          reportedPathNames.add(resolvedParameter.name);
+        }
         fail(`Required URI parameter '${resolvedParameter.name}' has no example or default value.`);
       }
       return;
@@ -530,9 +537,25 @@ function compileParameters(document, pathTemplate, parameters, annotations) {
   const leftovers = uri.match(/{[^}]+}/g) || [];
   leftovers.forEach((placeholder) => {
     const name = placeholder.slice(1, -1);
-    if (!annotations.some((annotation) => annotation.message.includes(`'${name}'`))) {
-      fail(`Required URI parameter '${name}' has no example or default value.`);
+    if (reportedPathNames.has(name)) {
+      return;
     }
+    reportedPathNames.add(name);
+    if (options.openapi30) {
+      // The API Elements parser treated an undeclared 3.0 path parameter as a
+      // warning and skipped the operation; keep that, so such documents still
+      // run their other operations.
+      annotations.push({
+        type: 'warning',
+        component: 'uriTemplateExpansion',
+        message: `Ambiguous URI parameter in template: ${pathTemplate}\n`
+          + `No example value for required parameter in API description document: ${name}`,
+        location: null,
+        skipOperation: true,
+      });
+      return;
+    }
+    fail(`Required URI parameter '${name}' has no example or default value.`);
   });
 
   if (query.length) {
@@ -707,7 +730,7 @@ function compileHeaders(document, headers) {
   });
 }
 
-function compileResponse(document, status, response, content) {
+function compileResponse(document, status, response, content, options = {}) {
   const resolvedResponse = resolveRef(document, response) || {};
   const compiledResponse = {
     status: status === 'default' ? '200' : String(status),
@@ -724,6 +747,9 @@ function compileResponse(document, status, response, content) {
       && isJSONMediaType(content.mediaType)
       && !isStreamingMediaType(content.mediaType, content.mediaTypeObject)) {
       const schema = cloneWithoutRef(document, content.mediaTypeObject.schema);
+      if (options.openapi30) {
+        stripWriteOnlyFromRequired(schema);
+      }
       if (schema && typeof schema === 'object' && !schema.$schema) {
         schema.$schema = document.jsonSchemaDialect || OAS_31_DIALECT;
       }
@@ -735,15 +761,33 @@ function compileResponse(document, status, response, content) {
 }
 
 // OpenAPI 3.1/3.2 names use the path template and the method, never the
-// summaries (unlike the 3.0 path); see docs/hooks/index.rst. Keeping them
-// stable means hooks keyed by name keep matching when a summary is edited.
-function compileOrigin(filename, document, pathTemplate, method, response) {
+// summaries; see docs/hooks/index.rst. Keeping them stable means hooks keyed by
+// name keep matching when a summary is edited. OpenAPI 3.0 names keep the
+// summaries they have always used (Path Item, then Operation), so existing
+// 3.0 hooks keep matching.
+function compileOrigin(filename, document, pathTemplate, method, response, context = {}) {
+  const { pathItem, operation, options = {} } = context;
+  const summary = (object) => (options.openapi30 && object
+    && typeof object.summary === 'string' && object.summary) || '';
+  // The API Elements parser named a 3.0 resource without a summary by its
+  // href: the path template plus the Path Item's own query parameters, e.g.
+  // `/honey{?beekeeper}`. Kept so 3.0 hook names do not change.
+  const resourceHref = () => {
+    if (!options.openapi30 || !pathItem || !Array.isArray(pathItem.parameters)) {
+      return pathTemplate;
+    }
+    const queryNames = pathItem.parameters
+      .map((parameter) => resolveRef(document, parameter))
+      .filter((parameter) => parameter && parameter.in === 'query' && parameter.name)
+      .map((parameter) => parameter.name);
+    return queryNames.length ? `${pathTemplate}{?${queryNames.join(',')}}` : pathTemplate;
+  };
   return {
     filename: filename || '',
     apiName: (document.info && document.info.title) || filename || '',
     resourceGroupName: '',
-    resourceName: pathTemplate,
-    actionName: method,
+    resourceName: summary(pathItem) || resourceHref(),
+    actionName: summary(operation) || method,
     exampleName: [
       response.status,
       response.headers
@@ -788,7 +832,9 @@ function collectStreamingAnnotations(document, method, pathTemplate, operation) 
   return annotations;
 }
 
-function compileOperation(document, filename, pathTemplate, pathItem, method, operation) {
+function compileOperation(
+  document, filename, pathTemplate, pathItem, method, operation, options = {}
+) {
   const parameters = mergeParameters(document, pathItem.parameters, operation.parameters);
 
   // An unresolvable internal reference makes the operation uncompilable; surface
@@ -811,11 +857,35 @@ function compileOperation(document, filename, pathTemplate, pathItem, method, op
   }
 
   const parameterAnnotations = [];
-  const uri = compileParameters(document, pathTemplate, parameters, parameterAnnotations);
+  // OpenAPI: a header parameter named Accept, Content-Type or Authorization
+  // "SHALL be ignored". Dredd still sends it (a common way to pass a token),
+  // but says so, as the API Elements parser did.
+  parameters.map((parameter) => resolveRef(document, parameter))
+    .filter((parameter) => parameter && parameter.in === 'header'
+      && ['accept', 'content-type', 'authorization']
+        .includes(String(parameter.name).toLowerCase()))
+    .forEach(() => parameterAnnotations.push({
+      type: 'warning',
+      component: 'apiDescriptionParser',
+      message: "'Parameter Object' 'name' in location 'header' should not be "
+        + "'Accept', 'Content-Type' or 'Authorization'",
+      location: null,
+    }));
+  const uri = compileParameters(
+    document, pathTemplate, parameters, parameterAnnotations, options
+  );
   // Matching the parser-backed path: an operation whose URI cannot be built
   // (a required parameter without a value) yields no transactions.
-  if (parameterAnnotations.some((annotation) => annotation.type === 'error')) {
-    return { transactions: [], annotations: parameterAnnotations };
+  if (parameterAnnotations.some((annotation) => annotation.type === 'error'
+    || annotation.skipOperation)) {
+    return {
+      transactions: [],
+      annotations: parameterAnnotations.map((annotation) => {
+        const copy = { ...annotation };
+        delete copy.skipOperation;
+        return copy;
+      }),
+    };
   }
   const headerParameters = compileHeaderParameters(document, parameters);
   const cookieHeaders = compileCookieParameters(document, parameters);
@@ -850,8 +920,11 @@ function compileOperation(document, filename, pathTemplate, pathItem, method, op
     statuses.forEach((status) => {
       const response = resolveRef(document, operation.responses[status]) || {};
       getAllContents(response.content).forEach((content) => {
-        const compiledResponse = compileResponse(document, status, response, content);
-        const origin = compileOrigin(filename, document, pathTemplate, method, compiledResponse);
+        const compiledResponse = compileResponse(document, status, response, content, options);
+        const origin = compileOrigin(
+          filename, document, pathTemplate, method, compiledResponse,
+          { pathItem, operation, options }
+        );
         const transactionRequest = { ...request, headers: [...request.headers] };
         if (content && !hasAcceptParameter(request)) {
           transactionRequest.headers.unshift({ name: 'Accept', value: content.mediaType });
@@ -881,16 +954,20 @@ function compileOperation(document, filename, pathTemplate, pathItem, method, op
 // methods (including the 3.2 `query` field) are uppercased; the keys of the
 // 3.2 `additionalOperations` map are used verbatim, since the spec defines them
 // as the method with the capitalization to be sent in the request.
-function collectOperations(pathItem) {
+function collectOperations(pathItem, options = {}) {
   const operations = [];
 
-  METHODS.forEach((method) => {
+  // Operations run in the order the document lists them (as the API Elements
+  // parser did), unless --sorted reorders them later. `query` and
+  // `additionalOperations` are OpenAPI 3.2 only.
+  const methods = options.openapi30 ? METHODS.filter((method) => method !== 'query') : METHODS;
+  Object.keys(pathItem).filter((key) => methods.includes(key)).forEach((method) => {
     if (pathItem[method]) {
       operations.push({ method: method.toUpperCase(), operation: pathItem[method] });
     }
   });
 
-  const additionalOperations = pathItem.additionalOperations || {};
+  const additionalOperations = (!options.openapi30 && pathItem.additionalOperations) || {};
   Object.keys(additionalOperations).forEach((method) => {
     if (additionalOperations[method]) {
       operations.push({ method, operation: additionalOperations[method] });
@@ -900,21 +977,48 @@ function collectOperations(pathItem) {
   return operations;
 }
 
+const NO_RESPONSE = { status: '', headers: [] };
+
+// Compiler annotations (all but `apiDescriptionParser` ones) name the
+// operation they belong to, so Dredd can say where the problem is:
+// `origin` as for a transaction, without the example part, and `name`.
+function withOrigin(annotation, origin) {
+  if (annotation.component === 'apiDescriptionParser' || annotation.origin) {
+    return annotation;
+  }
+  return { ...annotation, name: compileTransactionName(origin), origin };
+}
+
 export default function compileOpenAPI31(apiElements, filename) {
-  const { document } = apiElements.openapi31;
+  const { document, openapi30 } = apiElements.openapi;
+  const options = { openapi30: openapi30 === true };
   const paths = document.paths || {};
 
   const transactions = [];
   const annotations = [];
 
   Object.keys(paths).forEach((pathTemplate) => {
+    // Every `{` must close with a `}` around a non-empty name, e.g. `/pets/{`
+    // or `/pets/{}` cannot be expanded into a request URL.
+    if (!/^(?:[^{}]|\{[^{}]+\})*$/.test(pathTemplate)) {
+      annotations.push(withOrigin({
+        type: 'error',
+        component: 'uriTemplateExpansion',
+        message: `Failed to parse URI template: ${pathTemplate}`,
+        location: null,
+      }, compileOrigin(filename, document, pathTemplate, '', NO_RESPONSE)));
+      return;
+    }
     const pathItem = resolveRef(document, paths[pathTemplate]);
-    collectOperations(pathItem).forEach(({ method, operation }) => {
+    collectOperations(pathItem, options).forEach(({ method, operation }) => {
       const compiled = compileOperation(
-        document, filename, pathTemplate, pathItem, method, operation
+        document, filename, pathTemplate, pathItem, method, operation, options
+      );
+      const origin = compileOrigin(
+        filename, document, pathTemplate, method, NO_RESPONSE, { pathItem, operation, options }
       );
       transactions.push(...compiled.transactions);
-      annotations.push(...compiled.annotations);
+      annotations.push(...compiled.annotations.map((annotation) => withOrigin(annotation, origin)));
     });
   });
 

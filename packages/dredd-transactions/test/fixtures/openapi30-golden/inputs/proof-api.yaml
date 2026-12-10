@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info: { title: Proof API, version: '1.0' }
+paths:
+  /items:
+    get:
+      summary: List items
+      responses:
+        '200':
+          description: ok
+          headers:
+            X-Rate: { schema: { type: integer }, required: true }
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Item' } }
+    post:
+      summary: Create item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewItem' }
+            example: { name: a, email: a@b.ch }
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Item' }
+  /items/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer }, example: 7 }
+    get:
+      summary: Get item
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Item' }
+    delete:
+      summary: Delete item
+      responses:
+        '204': { description: gone }
+components:
+  schemas:
+    NewItem:
+      type: object
+      required: [name, email]
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+    Item:
+      allOf:
+        - $ref: '#/components/schemas/NewItem'
+        - type: object
+          required: [id, created, note, tags]
+          properties:
+            id: { type: integer }
+            created: { type: string, format: date-time }
+            note:
+              type: string
+              nullable: true
+            tags: { type: array, items: { type: string } }

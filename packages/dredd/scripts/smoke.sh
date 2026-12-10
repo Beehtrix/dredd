@@ -31,20 +31,17 @@ DREDD_TARBALL="$(pack dredd)"
 
 cd "$TMPDIR"
 
-# Install BOTH tarballs in a single command. Passing the locally-packed
-# 'dredd-transactions' (version 0.1.0) tarball alongside the 'dredd' tarball
-# lets npm satisfy dredd's '@stacklych/dredd-transactions@^0.1.0' dependency
-# from the provided tarball, so it never hits the npm registry for that
-# unpublished package (which would 404).
+# Install BOTH tarballs in a single command, so npm resolves dredd's
+# '@stacklych/dredd-transactions' dependency from the locally-packed tarball
+# instead of the npm registry. That way the smoke test runs the code in this
+# checkout, not a published copy.
 npm install --no-save "$DREDD_TRANSACTIONS_TARBALL" "$DREDD_TARBALL"
 
-# Assert that Protagonist (the C++ dependency) was not installed
+# Assert that Protagonist, the old C++ parser dependency, was not installed
 if [[ "$(find node_modules -name protagonist)" != "" ]]; then
   echo "ERROR: It looks like Dredd has tried to install the 'protagonist'"\
-    "library (a C++ binding for the API Blueprint parser), which is"\
-    "an unwanted behavior of the installation process. The lock file"\
-    "of the 'dredd-transactions' library together with its"\
-    "'scripts/postshrinkwrap.js' script should have prevented this."
+    "library (a C++ binding for the API Blueprint parser). Dredd no"\
+    "longer uses it, so nothing in the install should pull it in."
   exit 1
 fi
 

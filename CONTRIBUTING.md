@@ -19,9 +19,9 @@ To report a bug, [open a new GitHub issue](https://github.com/stacklych/dredd/is
 
 ## 💬 Asking questions
 
-Before asking a question, please try to first search [Dredd's documentation](https://stacklych.github.io/dredd/), [Apiary Help](https://help.apiary.io/).
+Before asking a question, please try to first search [Dredd's documentation](https://stacklych.github.io/dredd/) and the [existing issues](https://github.com/stacklych/dredd/issues?q=is%3Aissue).
 
-You can always [contact Apiary Support](https://apiary.io/support), but we prefer if you ask publicly, because it allows to spread the knowledge across the community of all Dredd users:
+Please ask publicly, because it allows to spread the knowledge across the community of all Dredd users:
 
 - [Open a new GitHub issue](https://github.com/stacklych/dredd/issues/new)
 - [Ask on StackOverflow](https://stackoverflow.com/questions/ask) with the [dredd tag](https://stackoverflow.com/questions/tagged/dredd)

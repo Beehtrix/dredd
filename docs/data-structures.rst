@@ -4,7 +4,7 @@
 Data Structures
 ===============
 
-Documentation of various data structures used by Dredd. `MSON`_ notation is used to describe the data structures.
+Documentation of various data structures used by Dredd. Each one is written as a plain list of fields, with an example value and the field's type.
 
 .. _transaction:
 
@@ -14,8 +14,8 @@ Transaction (object)
 Transaction object is passed as a first argument to :ref:`hook functions <hooks>` and is one of the main public interfaces in Dredd.
 
 -  id: ``GET (200) /greetings`` - identifier for this transaction
--  name: ``My API > /greetings > Retrieve Message > 200 > application/json`` (string) - reference to the transaction definition in the original API description document (see also `Dredd Transactions <https://github.com/apiaryio/dredd-transactions#user-content-data-structures>`__)
--  origin (object) - reference to the transaction definition in the original API description document (see also `Dredd Transactions <https://github.com/apiaryio/dredd-transactions#user-content-data-structures>`__)
+-  name: ``My API > /greetings > Retrieve Message > 200 > application/json`` (string) - reference to the transaction definition in the original API description document (see also `Dredd Transactions`_)
+-  origin (object) - reference to the transaction definition in the original API description document (see also `Dredd Transactions`_)
 
    -  filename: ``api-description.yaml`` (string)
    -  apiName: ``My API`` (string)

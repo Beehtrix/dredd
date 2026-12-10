@@ -44,7 +44,7 @@ When sources or instructions conflict, use this order:
 2. Repository source code under `packages/*`
 3. Package manifests (`package.json`) and lockfile (`yarn.lock`)
 4. `README.md`, `CONTRIBUTING.md`, `MAINTAINERS.md`
-5. Docs under `docs/` (reStructuredText; published as dredd.org)
+5. Docs under `docs/` (reStructuredText; published at https://stacklych.github.io/dredd/)
 6. The existing `run-dredd` skill
 7. Memory of prior turns
 

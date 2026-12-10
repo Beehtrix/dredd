@@ -1,21 +1,17 @@
-.. DEPRECATED (follow-up): the Apiary targets below point to the former
-.. owner's sites. They have no verified Stackly replacement yet and are
-.. tracked in docs/deprecated-links.rst. Update once Stackly URLs exist.
-.. _Apiary: https://apiary.io
 .. _Dredd: https://stacklych.github.io/dredd/
+.. _Dredd Transactions: https://github.com/stacklych/dredd/tree/main/packages/dredd-transactions#data-structures
+
+.. The original author's site and project, kept as credits (internals.rst).
+
+.. _Apiary: https://apiary.io
 .. _Gavel: https://github.com/apiaryio/gavel.js
-.. _Dredd Transactions: https://github.com/apiaryio/dredd-transactions
-
-
-.. MSON (data-structure notation used in docs/data-structures.rst)
-
-.. _MSON: https://apiblueprint.org/documentation/mson/tutorial.html
 
 
 .. OpenAPI specification
 
 .. _OpenAPI 3: https://spec.openapis.org/oas/v3.0.4.html
 .. _OpenAPI 3.1: https://spec.openapis.org/oas/v3.1.2.html
+.. _OpenAPI 3.2: https://spec.openapis.org/oas/v3.2.0.html
 
 
 .. JSON Schema
@@ -31,7 +27,6 @@
 
 .. CI
 
-.. _Travis CI: https://travis-ci.org
 .. _CircleCI: https://circleci.com
 .. _Jenkins: https://jenkins.io
 .. _AppVeyor: https://www.appveyor.com

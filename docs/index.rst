@@ -29,8 +29,9 @@ Supported API Description Formats
 
 -  `OpenAPI 3`_ (3.0)
 -  `OpenAPI 3.1`_
+-  `OpenAPI 3.2`_
 
-Both versions validate response status, structure, and **data types** against the described schemas — including ``$ref``, ``allOf``, arrays, ``nullable``, and string formats.
+All three versions validate response status, structure, and **data types** against the described schemas — including ``$ref``, ``allOf``, arrays, ``nullable``, and string formats.
 
 Hooks
 ~~~~~
@@ -41,7 +42,7 @@ Supported Systems
 ~~~~~~~~~~~~~~~~~
 
 -  Linux, macOS, Windows, …
--  `Travis CI`_, `CircleCI`_, `Jenkins`_, `AppVeyor`_, …
+-  GitHub Actions, `CircleCI`_, `Jenkins`_, `AppVeyor`_, …
 
 Contents
 --------
@@ -69,6 +70,5 @@ Useful Links
 Example Applications
 --------------------
 
--  `Express.js <https://github.com/apiaryio/dredd-example>`__
 -  `Laravel & OpenAPI 3 <https://github.com/AndyWendt/laravel-dredd-openapi-v3>`__
 -  `Ruby on Rails <https://gitlab.com/theodorton/dredd-test-rails/>`__

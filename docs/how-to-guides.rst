@@ -320,7 +320,7 @@ Continuous Integration
 
 It’s a good practice to make Dredd part of your continuous integration workflow. Only that way you can ensure that application code you’ll produce won’t break the contract you provide in your API documentation.
 
-Dredd’s interactive configuration wizard, ``dredd init``, can help you with setting up ``dredd.yml`` configuration file and with modifying or generating CI configuration files for `Travis CI`_ or `CircleCI`_.
+Dredd’s interactive configuration wizard, ``dredd init``, can help you with setting up ``dredd.yml`` configuration file, with adding Dredd to an existing ``.travis.yml``, and with generating a `CircleCI`_ configuration file.
 
 If you prefer to add Dredd yourself or you look for inspiration on how to add Dredd to other continuous integration services, see examples below. When testing in CI, always pin your Dredd version to a specific number and upgrade to newer releases manually.
 
@@ -341,17 +341,25 @@ If you prefer to add Dredd yourself or you look for inspiration on how to add Dr
          - run: npm install @stacklych/dredd@x.x.x --global
          - run: dredd api-description.yaml http://127.0.0.1:3000
 
-.. _travisyml-configuration-file-for-travis-ci:
+.. _github-actions-workflow-for-dredd:
 
-``.travis.yml`` Configuration File for `Travis CI`_
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``.github/workflows/dredd.yml`` Workflow for GitHub Actions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-   before_install:
-     - npm install @stacklych/dredd@x.x.x --global
-   before_script:
-     - dredd api-description.yaml http://127.0.0.1:3000
+   name: Dredd
+   on: [push, pull_request]
+   jobs:
+     dredd:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: actions/setup-node@v4
+           with:
+             node-version: 22
+         - run: npm install @stacklych/dredd@x.x.x --global
+         - run: dredd api-description.yaml http://127.0.0.1:3000
 
 Authenticated APIs
 ------------------

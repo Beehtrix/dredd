@@ -139,4 +139,4 @@ If your API project is also an npm package, you may want to add Dredd as a dev d
 - In the root of the project run ``npm install @stacklych/dredd --save-dev``
 - Once the installation is complete, you can run Dredd from the root of the project as ``npx dredd``
 
-This is how Dredd is installed in the `dredd-example <https://github.com/apiaryio/dredd-example>`__ repository, so you may want to see it for inspiration.
+Run it from the project root as ``npx dredd``.

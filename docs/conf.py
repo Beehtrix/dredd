@@ -136,18 +136,9 @@ linkcheck_ignore = [
     # coverage loss from ignoring linkcheck here is limited to third-party
     # repo links.
     r'https?://github\.com/.*',
-    # DEPRECATED (follow-up): links to the former owner's sites and assets.
-    # These point at Apiary-era resources and have no verified Stackly
-    # replacement yet. They are tracked in docs/deprecated-links.rst and
-    # ignored here so linkcheck does not fail on them. Replace once Stackly
-    # equivalents exist. See docs/deprecated-links.rst.
+    # apiary.io is the original author's site, linked once as a credit in
+    # internals.rst. The Apiary-era docs links are gone (issue #192).
     r'https?://apiary\.io.*',
-    r'https?://help\.apiary\.io.*',
-    r'https?://hub\.docker\.com/r/apiaryio/.*',
-    # travis-ci.org is defunct (migrated to travis-ci.com); ignore the dead
-    # CI badges/links for Dredd and the third-party hook libraries.
-    r'https?://(api\.)?travis-ci\.org.*',
-    r'https?://relishapp\.com/apiary/.*',
     # Pre-existing rotted or rate-limited third-party links (follow-up).
     # These are unrelated to the ownership change; they are dead/moved
     # upstream or block automated link checks. The OpenAPI 2 spec links come

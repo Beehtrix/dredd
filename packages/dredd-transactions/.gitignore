@@ -1,4 +1,2 @@
 dredd-transactions-*.tgz
 prepack-symlinks.log
-/test/fixtures/**/*.json
-!/test/fixtures/openapi30-golden/snapshot.json

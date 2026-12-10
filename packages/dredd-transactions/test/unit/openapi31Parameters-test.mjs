@@ -181,3 +181,17 @@ describe('OpenAPI 3.1/3.2 parameters', () => {
     });
   });
 });
+
+describe('OpenAPI 3.1 undeclared path parameter next to a same-named query parameter (#186)', () => {
+  it('still reports the undeclared path parameter and compiles nothing', async () => {
+    const result = await compileSource(document('3.1.0', [
+      '/items/{id}:',
+      '  get:',
+      '    parameters: [{name: id, in: query, style: bogus, schema: {type: string}, example: x}]',
+      '    responses:',
+      "      '204': {description: ok}",
+    ]));
+    assert.include(errors(result), "Required URI parameter 'id' has no example or default value.");
+    assert.lengthOf(result.transactions, 0);
+  });
+});

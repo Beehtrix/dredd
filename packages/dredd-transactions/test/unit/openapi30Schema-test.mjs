@@ -2,7 +2,7 @@ import { assert } from 'chai';
 
 import parse from '../../parse/index.js';
 import compile from '../../compile/index.js';
-import { normalizeSchema } from '../../compile/openapi30Schema.js';
+import { _convertSchema as normalizeSchema } from '../../compile/openapi30.js';
 
 function compileSource(source, callback) {
   parse(source, (err, parseResult) => {
@@ -245,5 +245,113 @@ describe('$ref sibling keywords in response schemas', () => {
     const schema = await compileSchema('3.0.3');
     assert.notProperty(schema, 'required');
     assert.propertyVal(schema, 'type', 'object');
+  });
+});
+
+describe('OpenAPI 3.0 rules on the in-house compiler (#182, #183, #184)', () => {
+  const compileYaml = (lines) => new Promise((resolve, reject) => {
+    compileSource(['openapi: 3.0.3', 'info: {title: API, version: "1"}', ...lines].join('\n'), (err, result) => {
+      if (err) { reject(err); return; }
+      resolve(result);
+    });
+  });
+  const schemaOf = (transaction) => JSON.parse(transaction.response.schema);
+
+  it('does not require a writeOnly property in a response (#182)', async () => {
+    const result = await compileYaml([
+      'paths:',
+      '  /u:',
+      '    get:',
+      '      responses:',
+      '        "200":',
+      '          description: ok',
+      '          content:',
+      '            application/json:',
+      '              schema:',
+      '                type: object',
+      '                required: [name, password]',
+      '                properties:',
+      '                  name: {type: string}',
+      '                  password: {type: string, writeOnly: true}',
+    ]);
+    assert.deepEqual(schemaOf(result.transactions[0]).required, ['name']);
+  });
+
+  it('allows null in a nullable enum (#183)', () => {
+    assert.deepEqual(
+      normalizeSchema({ type: 'string', nullable: true, enum: ['a', 'b'] }),
+      { type: ['string', 'null'], enum: ['a', 'b', null] }
+    );
+  });
+
+  it('allows null in a nullable schema without type (#183)', () => {
+    assert.deepEqual(
+      normalizeSchema({ nullable: true, allOf: [{ $ref: '#/components/schemas/U' }] }),
+      { anyOf: [{ allOf: [{ $ref: '#/components/schemas/U' }] }, { type: 'null' }] }
+    );
+    assert.deepEqual(
+      normalizeSchema({ $ref: '#/components/schemas/U', nullable: true, description: 'x' }),
+      { anyOf: [{ $ref: '#/components/schemas/U' }, { type: 'null' }] }
+    );
+  });
+
+  it('validates a default response against its own schema (#184)', async () => {
+    const result = await compileYaml([
+      'paths:',
+      '  /p:',
+      '    get:',
+      '      responses:',
+      '        "200":',
+      '          description: ok',
+      '          content: {application/json: {schema: {type: object, required: [pet]}}}',
+      '        default:',
+      '          description: error',
+      '          content: {application/json: {schema: {type: object, required: [error]}}}',
+    ]);
+    assert.lengthOf(result.transactions, 2);
+    assert.deepEqual(schemaOf(result.transactions[0]).required, ['pet']);
+    assert.deepEqual(schemaOf(result.transactions[1]).required, ['error']);
+    assert.match(result.transactions[1].name, / > default$/);
+  });
+
+  it('keeps 3.0 names: summaries, and path-level query parameters in the resource', async () => {
+    const result = await compileYaml([
+      'paths:',
+      '  /a:',
+      '    summary: Things',
+      '    get:',
+      '      summary: List things',
+      '      responses: {"204": {description: ok}}',
+      '  /b:',
+      '    parameters:',
+      '      - {name: q, in: query, schema: {type: string}, example: x}',
+      '    get:',
+      '      responses: {"204": {description: ok}}',
+    ]);
+    assert.deepEqual(result.transactions.map((t) => t.name), [
+      'API > Things > List things > 204',
+      'API > /b{?q} > GET > 204',
+    ]);
+  });
+
+  it('runs operations in document order', async () => {
+    const result = await compileYaml([
+      'paths:',
+      '  /a:',
+      '    post: {responses: {"204": {description: ok}}}',
+      '    get: {responses: {"204": {description: ok}}}',
+      '    delete: {responses: {"204": {description: ok}}}',
+    ]);
+    assert.deepEqual(result.transactions.map((t) => t.request.method), ['POST', 'GET', 'DELETE']);
+  });
+
+  it('ignores the 3.2 query operation in a 3.0 document', async () => {
+    const result = await compileYaml([
+      'paths:',
+      '  /a:',
+      '    query: {responses: {"204": {description: ok}}}',
+      '    get: {responses: {"204": {description: ok}}}',
+    ]);
+    assert.deepEqual(result.transactions.map((t) => t.request.method), ['GET']);
   });
 });

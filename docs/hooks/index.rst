@@ -97,7 +97,7 @@ As you can see, the document ``./blog.yaml`` contains two transactions, which yo
 A name is built from these parts, separated by ``>``:
 
 1. The API title (``info.title``).
-2. The resource: in OpenAPI 3.0 documents, the Path Item ``summary``, or the path template (e.g. ``/articles/{id}``) when there is none. In OpenAPI 3.1 and 3.2 documents, always the path template.
+2. The resource: in OpenAPI 3.0 documents, the Path Item ``summary``, or the path template (e.g. ``/articles/{id}``) when there is none, followed by the Path Item's own query parameters (e.g. ``/honey{?beekeeper}``). In OpenAPI 3.1 and 3.2 documents, always the path template.
 3. The action: in OpenAPI 3.0 documents, the Operation ``summary``, or the HTTP method (e.g. ``GET``) when there is none. In OpenAPI 3.1 and 3.2 documents, always the HTTP method.
 4. The expected status code (``200`` for a ``default`` response), then the response media type.
 

@@ -1,15 +1,20 @@
 import fs from 'fs';
 import path from 'path';
 
-import fury from '@apielements/core';
+import parse from '../../parse/index.js';
 
 const FORMATS = {
   openapi3: { name: 'OpenAPI 3', ext: '.yml', mediaType: 'application/vnd.oai.openapi' },
 };
 
-function readAPIelements(apiElementsPath) {
-  const contents = fs.readFileSync(apiElementsPath, 'utf8');
-  return fury.minim.fromRefract(JSON.parse(contents));
+// parse() calls back synchronously, so fixtures can be prepared up front.
+function parseSync(apiDescription) {
+  let parsed;
+  parse(apiDescription, (err, result) => {
+    if (err) { throw err; }
+    parsed = result;
+  });
+  return parsed.apiElements;
 }
 
 function forEachDescribe(fn) {
@@ -25,17 +30,13 @@ function fixtures(basename) {
       formatName: FORMATS[format].name,
       mediaType: FORMATS[format].mediaType,
       apiDescriptionPath: path.join(import.meta.dirname, format, `${basename}${FORMATS[format].ext}`),
-      apiElementsPath: path.join(import.meta.dirname, format, `${basename}.json`),
     }))
-    // skip formats which do not have the requested fixture, but do not skip
-    // fixtures with the API Elements JSON missing (should blow up and the
-    // scripts/pretest.js should be ran to mitigate the issue)
+    // skip formats which do not have the requested fixture
     .filter((fixture) => fs.existsSync(fixture.apiDescriptionPath))
-    .map((fixture) => ({
-      apiDescription: fs.readFileSync(fixture.apiDescriptionPath, 'utf8'),
-      apiElements: readAPIelements(fixture.apiElementsPath),
-      ...fixture,
-    }));
+    .map((fixture) => {
+      const apiDescription = fs.readFileSync(fixture.apiDescriptionPath, 'utf8');
+      return { apiDescription, apiElements: parseSync(apiDescription), ...fixture };
+    });
 
   // prevent invalid fixture names
   if (array.length < 1) {

@@ -1,5 +1,3 @@
-import esmock from 'esmock';
-
 import createAnnotationSchema from '../schemas/createAnnotationSchema.js';
 import createCompileResultSchema from '../schemas/createCompileResultSchema.js';
 
@@ -86,32 +84,20 @@ describe('compile() · all API description formats', () => {
     fixtures('uri-validation-annotation').forEachDescribe(({ mediaType, apiElements }) => {
       const compileResult = compile(mediaType, apiElements);
 
-      it('produces some annotations and no transactions', () => {
+      it('produces one annotation and no transactions', () => {
         assert.jsonSchema(compileResult, createCompileResultSchema({
-          annotations: [2, 3],
+          annotations: 1,
           transactions: 0,
         }));
       });
-      it('produces maximum one warning from parser, exactly one warning from URI expansion, and exactly one error from URI parameters validation', () => {
-        const parserWarning = createAnnotationSchema({
-          type: 'warning',
-          component: 'apiDescriptionParser',
-        });
-        const uriExpansionWarning = createAnnotationSchema({
-          type: 'warning',
-          component: 'uriTemplateExpansion',
-        });
-        const uriValidationError = createAnnotationSchema({
-          type: 'error',
-          component: 'parametersValidation',
-          message: 'no example',
-        });
-
+      it('produces exactly one error from URI parameters validation', () => {
         assert.jsonSchema(compileResult.annotations, {
-          oneOf: [
-            { type: 'array', items: [parserWarning, uriValidationError, uriExpansionWarning] },
-            { type: 'array', items: [uriValidationError, uriExpansionWarning] },
-          ],
+          type: 'array',
+          items: [createAnnotationSchema({
+            type: 'error',
+            component: 'parametersValidation',
+            message: 'no example',
+          })],
         });
       });
     });
@@ -141,44 +127,6 @@ describe('compile() · all API description formats', () => {
     });
   });
 
-  describe('causing a warning in URI expansion', () => {
-    // This is a test for an arbitrary warning coming from URI expansion, which
-    // doesn't have any other special side effect. Since there are no such
-    // warnings as of now (but were in the past and could be in the future),
-    // we need to pretend it's possible in this test.
-    fixtures('ordinary').forEachDescribe(({ mediaType, apiElements }) => {
-      const message = '... dummy warning message ...';
-      let compileResult;
-      before(async () => {
-        const stubbedCompileURI = await esmock('../../compile/compileURI/index.js', {
-          '../../compile/compileURI/expandURItemplate.js': {
-            default: () => ({ uri: '/honey?beekeeper=Honza', errors: [], warnings: [message] }),
-          },
-        });
-        const stubbedCompile = await esmock('../../compile/index.js', {
-          '../../compile/compileURI/index.js': stubbedCompileURI,
-        });
-        compileResult = stubbedCompile.default(mediaType, apiElements);
-      });
-
-      it('produces some annotations', () => {
-        assert.jsonSchema(compileResult, createCompileResultSchema({
-          annotations: [1],
-        }));
-      });
-      it('produces warnings from URI expansion', () => {
-        assert.jsonSchema(compileResult.annotations, {
-          type: 'array',
-          items: createAnnotationSchema({
-            type: 'warning',
-            component: 'uriTemplateExpansion',
-            message,
-          }),
-        });
-      });
-    });
-  });
-
   describe('causing an \'ambiguous parameters\' warning in URI expansion', () => {
     // Parsers may provide error in similar situations, however, we do not
     // want to rely on them (implementations differ). This warning is returned
@@ -191,18 +139,17 @@ describe('compile() · all API description formats', () => {
     fixtures('ambiguous-parameters-annotation').forEachDescribe(({ mediaType, apiElements }) => {
       const compileResult = compile(mediaType, apiElements);
 
-      it('produces two annotations and no transactions', () => {
+      it('produces one annotation and no transactions', () => {
         assert.jsonSchema(compileResult, createCompileResultSchema({
-          annotations: 2,
+          annotations: 1,
           transactions: 0,
         }));
       });
-      it('produces one warning from URI expansion and one error from URI parameters validation', () => {
+      it('produces one error from URI parameters validation', () => {
         assert.jsonSchema(compileResult.annotations, {
           type: 'array',
           items: [
             createAnnotationSchema({ type: 'error', component: 'parametersValidation' }),
-            createAnnotationSchema({ type: 'warning', component: 'uriTemplateExpansion' }),
           ],
         });
       });
@@ -218,43 +165,6 @@ describe('compile() · all API description formats', () => {
           annotations: 0,
           transactions: 1,
         }));
-      });
-    });
-  });
-
-  describe('causing a warning in URI parameters validation', () => {
-    // Since 'validateParams' doesn't actually return any warnings
-    // (but could in the future), we need to pretend it's possible for this
-    // test.
-    fixtures('ordinary').forEachDescribe(({ mediaType, apiElements }) => {
-      const message = '... dummy warning message ...';
-      let compileResult;
-      before(async () => {
-        const stubbedCompileURI = await esmock('../../compile/compileURI/index.js', {
-          '../../compile/compileURI/validateParams.js': {
-            default: () => ({ errors: [], warnings: [message] }),
-          },
-        });
-        const stubbedCompile = await esmock('../../compile/index.js', {
-          '../../compile/compileURI/index.js': stubbedCompileURI,
-        });
-        compileResult = stubbedCompile.default(mediaType, apiElements);
-      });
-
-      it('produces some annotations', () => {
-        assert.jsonSchema(compileResult, createCompileResultSchema({
-          annotations: [1],
-        }));
-      });
-      it('produces warnings from URI parameters validation', () => {
-        assert.jsonSchema(compileResult.annotations, {
-          type: 'array',
-          items: createAnnotationSchema({
-            type: 'warning',
-            component: 'parametersValidation',
-            message,
-          }),
-        });
       });
     });
   });
@@ -323,10 +233,15 @@ describe('compile() · all API description formats', () => {
     fixtures('http-headers').forEachDescribe(({ mediaType, apiElements }) => {
       const compileResult = compile(mediaType, apiElements);
 
-      it('produces one transaction', () => {
+      it('produces one transaction and a warning for the header without schema', () => {
         assert.jsonSchema(compileResult, createCompileResultSchema({
+          annotations: 1,
           transactions: 1,
         }));
+        assert.equal(
+          compileResult.annotations[0].message,
+          "'Header Object' must have either 'schema' or 'content'"
+        );
       });
       it('produces expected request headers', () => {
         assert.deepEqual(compileResult.transactions[0].request.headers, [
@@ -335,12 +250,10 @@ describe('compile() · all API description formats', () => {
         ]);
       });
       it('produces expected response headers', () => {
-        // OpenAPI 3 (parser 0.16.1) does not derive a value for a response
-        // header declared without a supported value source, so 'X-Test' is
-        // emitted with an empty value.
+        // Response headers are optional unless `required: true`, so the
+        // optional 'X-Test' is not expected.
         assert.deepEqual(compileResult.transactions[0].response.headers, [
           { name: 'Content-Type', value: 'application/json' },
-          { name: 'X-Test', value: '' },
         ]);
       });
     });

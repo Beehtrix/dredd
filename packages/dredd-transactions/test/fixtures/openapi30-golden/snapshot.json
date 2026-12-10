@@ -6,11 +6,6 @@
         "type": "error",
         "component": "parametersValidation",
         "message": "Required URI parameter 'id' has no example or default value."
-      },
-      {
-        "type": "warning",
-        "component": "uriTemplateExpansion",
-        "message": "Ambiguous URI parameter in template: /pets/{id}\nNo example value for required parameter in API description document: id"
       }
     ]
   },
@@ -63,6 +58,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
           "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -100,6 +96,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
           "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -137,6 +134,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
           "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -168,7 +166,7 @@
               "value": "application/json"
             }
           ],
-          "body": ""
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}"
         },
         "response": {
           "status": "200",
@@ -178,6 +176,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"id\":0,\"name\":\"\",\"tag\":\"\"}",
           "schema": "{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -190,7 +189,13 @@
         }
       }
     ],
-    "annotations": []
+    "annotations": [
+      {
+        "type": "warning",
+        "component": "apiDescriptionParser",
+        "message": "'Header Object' must have either 'schema' or 'content'"
+      }
+    ]
   },
   "packages/dredd-transactions/test/fixtures/openapi3/no-body.yml": {
     "transactions": [
@@ -235,7 +240,8 @@
               "name": "Content-Type",
               "value": "text/csv"
             }
-          ]
+          ],
+          "body": ""
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -565,7 +571,7 @@
       {
         "type": "error",
         "component": "apiDescriptionParser",
-        "message": "YAML Syntax: expected the node content, but found <stream end>, while parsing a flow node"
+        "message": "YAML Syntax: Flow map in block collection must be sufficiently indented and end with a }"
       }
     ]
   },
@@ -624,7 +630,7 @@
               "value": "application/json"
             }
           ],
-          "body": "[\"\"]",
+          "body": "[{\"id\":0,\"name\":\"\",\"tag\":\"\"}]",
           "schema": "{\"type\":\"array\",\"items\":{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"format\":\"int64\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -657,7 +663,8 @@
               "value": "application/json"
             }
           ],
-          "schema": "{\"type\":\"array\",\"items\":{\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"format\":\"int64\"},\"name\":{\"type\":\"string\"},\"tag\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "body": "{\"code\":0,\"message\":\"\"}",
+          "schema": "{\"required\":[\"code\",\"message\"],\"properties\":{\"code\":{\"type\":\"integer\",\"format\":\"int32\"},\"message\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -710,6 +717,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"code\":0,\"message\":\"\"}",
           "schema": "{\"required\":[\"code\",\"message\"],\"properties\":{\"code\":{\"type\":\"integer\",\"format\":\"int32\"},\"message\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -724,44 +732,9 @@
     ],
     "annotations": [
       {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Operation Object' contains unsupported key 'tags' (3 occurances)"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'format' (3 occurances)"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'description'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'schema'"
-      },
-      {
         "type": "error",
         "component": "parametersValidation",
         "message": "Required URI parameter 'petId' has no example or default value."
-      },
-      {
-        "type": "warning",
-        "component": "uriTemplateExpansion",
-        "message": "Ambiguous URI parameter in template: /pets/{petId}\nNo example value for required parameter in API description document: petId"
-      },
-      {
-        "type": "error",
-        "component": "parametersValidation",
-        "message": "Required URI parameter 'petId' has no example or default value."
-      },
-      {
-        "type": "warning",
-        "component": "uriTemplateExpansion",
-        "message": "Ambiguous URI parameter in template: /pets/{petId}\nNo example value for required parameter in API description document: petId"
       }
     ]
   },
@@ -771,7 +744,7 @@
       {
         "type": "error",
         "component": "uriTemplateExpansion",
-        "message": "Failed to parse URI template: /pets/{\nError: SyntaxError: Expected [/,;,.,?,&,+,#] or [a-z,A-Z,0-9,_,.,%] but end of input found."
+        "message": "Failed to parse URI template: /pets/{"
       }
     ]
   },
@@ -782,11 +755,6 @@
         "type": "error",
         "component": "parametersValidation",
         "message": "Required URI parameter 'id' has no example or default value."
-      },
-      {
-        "type": "warning",
-        "component": "uriTemplateExpansion",
-        "message": "Ambiguous URI parameter in template: /pets/{id}\nNo example value for required parameter in API description document: id"
       }
     ]
   },
@@ -805,6 +773,10 @@
             {
               "name": "X-Trace",
               "value": "t1"
+            },
+            {
+              "name": "Cookie",
+              "value": "sid=abc"
             }
           ],
           "body": ""
@@ -818,11 +790,11 @@
             },
             {
               "name": "X-Total",
-              "value": ""
+              "value": "3"
             }
           ],
           "body": "[{\"id\":1,\"name\":\"Rex\",\"kind\":\"dog\"}]",
-          "schema": "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\"]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "schema": "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -846,6 +818,10 @@
             {
               "name": "X-Trace",
               "value": "t1"
+            },
+            {
+              "name": "Cookie",
+              "value": "sid=abc"
             }
           ],
           "body": ""
@@ -859,7 +835,7 @@
             },
             {
               "name": "X-Total",
-              "value": ""
+              "value": "3"
             }
           ],
           "body": "<pets/>"
@@ -886,6 +862,10 @@
             {
               "name": "X-Trace",
               "value": "t1"
+            },
+            {
+              "name": "Cookie",
+              "value": "sid=abc"
             }
           ],
           "body": ""
@@ -899,7 +879,7 @@
             }
           ],
           "body": "{\"code\":0,\"message\":\"\"}",
-          "schema": "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\"]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "schema": "{\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"integer\"},\"message\":{\"type\":\"string\"}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -921,15 +901,15 @@
               "value": "application/json"
             },
             {
-              "name": "Content-Type",
-              "value": "application/json"
-            },
-            {
               "name": "X-Trace",
               "value": "t1"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
             }
           ],
-          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":null,\"born\":\"\",\"weight\":0,\"extra\":{}}"
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}"
         },
         "response": {
           "status": "201",
@@ -939,8 +919,8 @@
               "value": "application/json"
             }
           ],
-          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":null,\"born\":\"\",\"weight\":0,\"extra\":{}}",
-          "schema": "{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\"]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}",
+          "schema": "{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -962,15 +942,15 @@
               "value": "application/json"
             },
             {
-              "name": "Content-Type",
-              "value": "application/x-www-form-urlencoded"
-            },
-            {
               "name": "X-Trace",
               "value": "t1"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
             }
           ],
-          "body": ""
+          "body": "name=Rex"
         },
         "response": {
           "status": "201",
@@ -980,8 +960,8 @@
               "value": "application/json"
             }
           ],
-          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":null,\"born\":\"\",\"weight\":0,\"extra\":{}}",
-          "schema": "{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\"]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}",
+          "schema": "{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -1013,8 +993,8 @@
               "value": "application/json"
             }
           ],
-          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":null,\"born\":\"\",\"weight\":0,\"extra\":{}}",
-          "schema": "{\"oneOf\":[{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\"]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},{\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"integer\"},\"message\":{\"type\":\"string\"}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "body": "{\"id\":0,\"name\":\"Rex\",\"kind\":\"dog\",\"born\":\"\",\"weight\":0,\"extra\":{}}",
+          "schema": "{\"oneOf\":[{\"type\":\"object\",\"required\":[\"id\",\"name\"],\"properties\":{\"id\":{\"type\":\"integer\",\"readOnly\":true},\"name\":{\"type\":\"string\",\"minLength\":1,\"default\":\"Rex\"},\"kind\":{\"type\":[\"string\",\"null\"],\"enum\":[\"dog\",\"cat\",null]},\"born\":{\"type\":\"string\",\"format\":\"date\"},\"weight\":{\"type\":\"number\",\"exclusiveMaximum\":100},\"extra\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}}},{\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"integer\"},\"message\":{\"type\":\"string\"}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -1087,82 +1067,7 @@
       {
         "type": "warning",
         "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'minimum'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'exclusiveMinimum'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'items'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Parameter Object' contains unsupported key 'style'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Parameter Object' 'in' 'cookie' is unsupported"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'required'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'schema' (2 occurances)"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'example'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Responses Object' response status code ranges are unsupported"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Media Type Object' 'example' is not supported for media type 'application/x-www-form-urlencoded'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'format' (2 occurances)"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'readOnly' (2 occurances)"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'minLength'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'maximum'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'exclusiveMaximum'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' 'additionalProperties' containing a Schema Object is currently unsupported"
+        "message": "GET /pets: response status code range '4XX' is unsupported; no transaction is compiled for it."
       }
     ]
   },
@@ -1189,8 +1094,8 @@
               "value": "application/json"
             }
           ],
-          "body": "{\"status\":null}",
-          "schema": "{\"type\":\"object\",\"properties\":{\"status\":{\"type\":[\"string\",\"null\"],\"enum\":[\"a\",\"b\"]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "body": "{\"status\":\"a\"}",
+          "schema": "{\"type\":\"object\",\"properties\":{\"status\":{\"type\":[\"string\",\"null\"],\"enum\":[\"a\",\"b\",null]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -1222,8 +1127,8 @@
               "value": "application/json"
             }
           ],
-          "body": "{\"owner\":null}",
-          "schema": "{\"type\":\"object\",\"properties\":{\"owner\":{\"allOf\":[{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"}}}]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "body": "{\"owner\":{\"id\":0}}",
+          "schema": "{\"type\":\"object\",\"properties\":{\"owner\":{\"anyOf\":[{\"allOf\":[{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"}}}]},{\"type\":\"null\"}]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -1256,7 +1161,7 @@
             }
           ],
           "body": "{\"name\":\"\",\"password\":\"\"}",
-          "schema": "{\"type\":\"object\",\"required\":[\"name\",\"password\"],\"properties\":{\"name\":{\"type\":\"string\"},\"password\":{\"type\":\"string\",\"writeOnly\":true}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
+          "schema": "{\"type\":\"object\",\"required\":[\"name\"],\"properties\":{\"name\":{\"type\":\"string\"},\"password\":{\"type\":\"string\",\"writeOnly\":true}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -1268,18 +1173,7 @@
         }
       }
     ],
-    "annotations": [
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'allOf'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'writeOnly'"
-      }
-    ]
+    "annotations": []
   },
   "packages/dredd-transactions/test/fixtures/openapi30-golden/inputs/proof-api.yaml": {
     "transactions": [
@@ -1305,10 +1199,10 @@
             },
             {
               "name": "X-Rate",
-              "value": ""
+              "value": "0"
             }
           ],
-          "body": "[\"\"]",
+          "body": "[{\"name\":\"\",\"email\":\"\",\"id\":0,\"created\":\"\",\"note\":\"\",\"tags\":[\"\"]}]",
           "schema": "{\"type\":\"array\",\"items\":{\"allOf\":[{\"type\":\"object\",\"required\":[\"name\",\"email\"],\"properties\":{\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}}},{\"type\":\"object\",\"required\":[\"id\",\"created\",\"note\",\"tags\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"created\":{\"type\":\"string\",\"format\":\"date-time\"},\"note\":{\"type\":[\"string\",\"null\"]},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}]},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -1345,6 +1239,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"name\":\"\",\"email\":\"\",\"id\":0,\"created\":\"\",\"note\":\"\",\"tags\":[\"\"]}",
           "schema": "{\"allOf\":[{\"type\":\"object\",\"required\":[\"name\",\"email\"],\"properties\":{\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}}},{\"type\":\"object\",\"required\":[\"id\",\"created\",\"note\",\"tags\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"created\":{\"type\":\"string\",\"format\":\"date-time\"},\"note\":{\"type\":[\"string\",\"null\"]},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -1377,6 +1272,7 @@
               "value": "application/json"
             }
           ],
+          "body": "{\"name\":\"\",\"email\":\"\",\"id\":0,\"created\":\"\",\"note\":\"\",\"tags\":[\"\"]}",
           "schema": "{\"allOf\":[{\"type\":\"object\",\"required\":[\"name\",\"email\"],\"properties\":{\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}}},{\"type\":\"object\",\"required\":[\"id\",\"created\",\"note\",\"tags\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"created\":{\"type\":\"string\",\"format\":\"date-time\"},\"note\":{\"type\":[\"string\",\"null\"]},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -1410,33 +1306,7 @@
         }
       }
     ],
-    "annotations": [
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'schema'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'required'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Request Body Object' contains unsupported key 'required'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'format'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'allOf'"
-      }
-    ]
+    "annotations": []
   },
   "packages/dredd/test/fixtures/531-produces-consumes.yaml": {
     "transactions": [
@@ -1747,7 +1617,29 @@
     "annotations": []
   },
   "packages/dredd/test/fixtures/error-openapi.yaml": {
-    "transactions": [],
+    "transactions": [
+      {
+        "name": "Error API > /machines > GET > 200",
+        "request": {
+          "method": "GET",
+          "uri": "/machines",
+          "headers": [],
+          "body": ""
+        },
+        "response": {
+          "status": "200",
+          "headers": []
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Error API",
+          "resourceGroupName": "",
+          "resourceName": "/machines",
+          "actionName": "GET",
+          "exampleName": "200"
+        }
+      }
+    ],
     "annotations": [
       {
         "type": "error",
@@ -1890,7 +1782,7 @@
               "value": "application/json; charset=utf-8"
             }
           ],
-          "body": "{\"title\":\"\",\"status\":0,\"detail\":null}",
+          "body": "{\"title\":\"\",\"status\":0,\"detail\":\"\"}",
           "schema": "{\"type\":\"object\",\"required\":[\"title\",\"status\"],\"properties\":{\"title\":{\"type\":\"string\"},\"status\":{\"type\":\"integer\"},\"detail\":{\"type\":[\"string\",\"null\"]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -1928,7 +1820,7 @@
               "value": "application/json; charset=utf-8"
             }
           ],
-          "body": "{\"id\":0,\"label\":null}",
+          "body": "{\"id\":0,\"label\":\"\"}",
           "schema": "{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":[\"string\",\"null\"]}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -1961,6 +1853,7 @@
               "value": "application/json; charset=utf-8"
             }
           ],
+          "body": "{\"id\":0,\"label\":\"\",\"extra\":false}",
           "schema": "{\"allOf\":[{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":[\"string\",\"null\"]}}},{\"type\":\"object\",\"properties\":{\"extra\":{\"type\":\"boolean\"}}}],\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -1993,7 +1886,7 @@
               "value": "application/json; charset=utf-8"
             }
           ],
-          "body": "[{\"id\":0,\"label\":null}]",
+          "body": "[{\"id\":0,\"label\":\"\"}]",
           "schema": "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"label\":{\"type\":[\"string\",\"null\"]}}},\"$schema\":\"https://spec.openapis.org/oas/3.1/dialect/base\"}"
         },
         "origin": {
@@ -2006,13 +1899,7 @@
         }
       }
     ],
-    "annotations": [
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Schema Object' contains unsupported key 'allOf'"
-      }
-    ]
+    "annotations": []
   },
   "packages/dredd/test/fixtures/regression-893.yaml": {
     "transactions": [
@@ -2093,7 +1980,8 @@
               "name": "Content-Type",
               "value": "text/csv; charset=utf-8"
             }
-          ]
+          ],
+          "body": ""
         },
         "origin": {
           "filename": "apiDescription.yaml",
@@ -2454,61 +2342,8 @@
               "value": "application/json; charset=utf-8"
             },
             {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ],
-          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
-        },
-        "response": {
-          "status": "200",
-          "headers": [
-            {
-              "name": "Content-Type",
-              "value": "application/json; charset=utf-8"
-            }
-          ],
-          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
-        },
-        "origin": {
-          "filename": "apiDescription.yaml",
-          "apiName": "Top Secret API",
-          "resourceGroupName": "",
-          "resourceName": "/resource",
-          "actionName": "Update Resource",
-          "exampleName": "200 > application/json; charset=utf-8"
-        }
-      }
-    ],
-    "annotations": [
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Parameter Object' 'name' in location 'header' should not be 'Accept', 'Content-Type' or 'Authorization'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'schema'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'example'"
-      }
-    ]
-  },
-  "packages/dredd/test/fixtures/sanitation/any-content-pattern-matching.yaml": {
-    "transactions": [
-      {
-        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
-        "request": {
-          "method": "PUT",
-          "uri": "/resource?token=5229c6e8e4b0bd7dbb07e29c",
-          "headers": [
-            {
-              "name": "Accept",
-              "value": "application/json; charset=utf-8"
+              "name": "Authorization",
+              "value": "token 5229c6e8e4b0bd7dbb07e29c"
             },
             {
               "name": "Content-Type",
@@ -2542,16 +2377,57 @@
         "type": "warning",
         "component": "apiDescriptionParser",
         "message": "'Parameter Object' 'name' in location 'header' should not be 'Accept', 'Content-Type' or 'Authorization'"
-      },
+      }
+    ]
+  },
+  "packages/dredd/test/fixtures/sanitation/any-content-pattern-matching.yaml": {
+    "transactions": [
+      {
+        "name": "Top Secret API > /resource > Update Resource > 200 > application/json; charset=utf-8",
+        "request": {
+          "method": "PUT",
+          "uri": "/resource?token=5229c6e8e4b0bd7dbb07e29c",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "name": "Authorization",
+              "value": "token 5229c6e8e4b0bd7dbb07e29c"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "response": {
+          "status": "200",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\"token\":\"5229c6e8e4b0bd7dbb07e29c\",\"name\":\"Alice\"}"
+        },
+        "origin": {
+          "filename": "apiDescription.yaml",
+          "apiName": "Top Secret API",
+          "resourceGroupName": "",
+          "resourceName": "/resource",
+          "actionName": "Update Resource",
+          "exampleName": "200 > application/json; charset=utf-8"
+        }
+      }
+    ],
+    "annotations": [
       {
         "type": "warning",
         "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'schema'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'example'"
+        "message": "'Parameter Object' 'name' in location 'header' should not be 'Accept', 'Content-Type' or 'Authorization'"
       }
     ]
   },
@@ -2706,7 +2582,7 @@
             },
             {
               "name": "Authorization",
-              "value": ""
+              "value": "token 5229c6e8e4b0bd7dbb07e29c"
             }
           ],
           "body": "{\"name\":\"Alice\"}"
@@ -2721,23 +2597,7 @@
         }
       }
     ],
-    "annotations": [
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'required'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'schema'"
-      },
-      {
-        "type": "warning",
-        "component": "apiDescriptionParser",
-        "message": "'Header Object' contains unsupported key 'example'"
-      }
-    ]
+    "annotations": []
   },
   "packages/dredd/test/fixtures/sanitation/transaction-erroring-hooks.yaml": {
     "transactions": [

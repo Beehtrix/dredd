@@ -69,7 +69,7 @@ Then branch by task:
 - Parser / compiler work:
   `packages/dredd-transactions/parse/index.js`, then
   `packages/dredd-transactions/compile/` (`index.js`, `openapi31.js`,
-  `openapi30Schema.js`, `compileAnnotation.js`, `compileURI/`)
+  `openapi30.js`), `parse/validateOpenAPI30.js`
 - CLI / runner / reporters:
   `packages/dredd/lib/` (`Dredd.ts`, `TransactionRunner.ts`, `CLI.ts`,
   `configuration/`, `reporters/`)
@@ -90,18 +90,20 @@ If the human says `hold`, stop after the current read-only assessment.
 ## OpenAPI 3.0 / 3.1 / 3.2 Implementation Discipline
 
 - 3.0, 3.1, and 3.2 are in scope. 3.1 and 3.2 align schemas with JSON Schema
-  2020-12 (3.2 reuses the 3.1 dialect URI); 3.0 uses its own subset. 3.1 and 3.2
-  share the in-house compile path (`compile/openapi31.js`); 3.0 goes through the
-  API Elements adapter (`compile/openapi30Schema.js`). Do not assume one version's
-  behavior holds for another — verify against the relevant compile path.
-- The parser dependency is `@apielements/openapi3-parser` **0.16.1**, pinned.
-  **Known limitation:** it silently warns on and ignores schema `default`
-  values. Do not write code or fixtures that depend on `default` being honored
-  through this parser; if a behavior needs `default`, state that it cannot be
-  tested through this path.
-- Other transactions deps: `@apielements/core` (`^0.2.1`), `uri-template`
-  (`2.0.0`), `yaml-js` (`0.3.1`). Confirm presence and versions in
+  2020-12 (3.2 reuses the 3.1 dialect URI); 3.0 uses its own subset. All three
+  share one in-house compiler (`compile/openapi31.js`) since #190: `parse/`
+  reads YAML/JSON with the `yaml` package (line numbers), checks 3.0 documents
+  against the official 3.0 JSON Schema (`parse/validateOpenAPI30.js`, from
+  `@apidevtools/openapi-schemas`, via `ajv`) and rewrites 3.0 schemas into the
+  3.1 form (`compile/openapi30.js`). 3.0-only behavior is behind
+  `options.openapi30` in the compiler: summary-based transaction names, the
+  writeOnly-in-`required` rule, undeclared path parameters as warnings.
+- There is no API Elements dependency any more. Confirm deps and versions in
   `packages/dredd-transactions/package.json` before relying on any of them.
+- Any change to 3.0 output shows up in the golden snapshot
+  (`test/fixtures/openapi30-golden/snapshot.json`, every tracked 3.0 document in
+  the repo). Regenerate it with `node scripts/update-openapi30-snapshot.mjs`
+  only for an intended change, and list each changed behavior in the PR.
 - When adding parser/compiler tests, place fixtures under
   `packages/dredd-transactions/test/fixtures/openapi3/` and load them through the
   fixtures helper at `test/fixtures/index.js`. Verify the fixture parses clean
@@ -113,13 +115,13 @@ The 2026-11 project review (#126–#163) confirmed 38 defects. Nearly all fall
 into the classes below. Before finishing a change, check each class it touches;
 when reviewing, check them all.
 
-1. **Compile-path parity.** 3.0 (`compile/openapi30Schema.js` + API Elements)
-   and 3.1/3.2 (`compile/openapi31.js`) are independent implementations, and
-   they drifted: Accept headers, transaction names, parameter override,
-   status-code ranges, missing-parameter errors (#131, #132, #134, #135, #137).
-   Any behavior added or fixed in one path must be mirrored in the other or the
-   divergence stated in the PR. Prove it with a test that compiles the same
-   document as `openapi: 3.0.3` and as `openapi: 3.1.0` and compares the output.
+1. **Version parity.** 3.0 and 3.1/3.2 were independent implementations
+   until #190 and drifted: Accept headers, transaction names, parameter
+   override, status-code ranges, missing-parameter errors (#131, #132, #134,
+   #135, #137). They now share one compiler; any `options.openapi30` branch is
+   a deliberate difference and must be stated in the PR. Prove behavior with a
+   test that compiles the same document as `openapi: 3.0.3` and as
+   `openapi: 3.1.0`.
 2. **OpenAPI rules that were broken.** Check against the spec, not the existing
    code:
    - an operation parameter replaces a path parameter with the same
